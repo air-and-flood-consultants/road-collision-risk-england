@@ -23,7 +23,8 @@ Pick a stretch of any public road in England. You get:
 
 - **Most roads have no record at all.** 873,635 of 1,038,111 stretches (84%) have no injury collision on record in five years.
 - **For most of them that proves nothing.** On 94% of all stretches the record is too thin to judge. An empty record is not a clean bill of health: 500,243 stretches with nothing on record in 2021 to 2023 had about 13,510 injury collisions a year in 2024 and 2025, 26% of all in the test.
-- **Few stand out.** 19,674 stretches (1.9%) have more than expected, and 22,095 have fewer. 17,882 have more than roads like them in the same council. Many may only be busy.
+- **Few stand out.** 19,674 stretches (1.9%) have more than expected, and 22,095 have fewer. 17,882 have more than roads like them in the same council. Many may only be busy. London has 4,096 on 62,144 stretches, Birmingham 574 on 10,887 and York 78 on 3,516.
+- **How many it takes depends on the road.** A typical 1 km of A road in a built-up area needs 16 recorded in five years before the tool says "more than expected". An unclassified road there needs 5, and a C road in the country 3.
 - **A bad run rarely lasts in full.** In the test, stretches called "more than expected" went on to have 2.2 times the expected number, but only 68% of the pace of their own record.
 - **Whole councils differ.** In the test the record of a council ran from 0.4 times the formula in Rutland to 2.4 times in Haringey. All ten councils of Greater Manchester have 41% to 60% of what roads like theirs have elsewhere. We do not know how much of that is the roads and how much is how the police record. That is why every answer has a second line, against roads in the same council.
 
@@ -136,7 +137,7 @@ If you know of another open one, please open an issue and we will link to it.
 - **More than expected may only mean a busy road.** Traffic is known here for nearly all A roads and for almost no minor road.
 - **Many of the traffic figures are estimates**, and the count point can be up to 5 km away on the same road number.
 - **It looks back.** It cannot see what changed on a road since 2021, such as a new speed limit or crossing. It gives no advice on either.
-- **Where a road is cut into stretches is our choice.** One collision more or less on a short stretch can change its verdict. Look at the road as a whole too.
+- **Where a road is cut into stretches is our choice.** One collision more or less on a short stretch can change its verdict. 1,129 of the stretches called "more than expected" are under 100 m long. Look at the road as a whole too.
 - **A collision at a junction counts on the road the police named first.** A road on the border of two councils is given to one of them.
 - **Staffordshire and Stoke-on-Trent get no verdict.** The Department for Transport says that the police there did not send in all collisions up to 2023. It lists smaller gaps for Greater Manchester and for Avon and Somerset. Those councils do get a verdict, so read it with that in mind.
 - **The test used three years of records. The tool uses five.** So the scores above belong to the method, and not to the exact figures on the page.

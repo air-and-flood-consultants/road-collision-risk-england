@@ -29,7 +29,7 @@ from road_collision_risk.model import FEWER, MORE, SURE, THIN, blend, needed, ve
 CSS = """<style>.ask{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 12px;align-items:end}.ask label{font-size:14px;color:var(--ink2);display:grid;gap:4px}.ask select,.ask input,.ask button{font:inherit;padding:7px 9px;border:1px solid #b9bec5;border-radius:6px;background:#fff;color:var(--ink);max-width:290px}
 .ask button{cursor:pointer}.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;margin:14px 0 18px}.three{display:flex;flex-wrap:wrap;gap:10px 28px}.three b{display:block;font-size:24px;line-height:1.2}.three span{font-size:14px;color:var(--ink2)}
 .scale{position:relative;height:34px;margin:16px 8px 6px;border-bottom:2px solid var(--line)}.scale i{position:absolute;bottom:-1px}.scale .range{height:14px;bottom:6px;background:#9cc5f4;border-radius:4px}.scale .mid{width:4px;height:22px;bottom:2px;margin-left:-2px;background:var(--s1)}.scale .exp{width:4px;height:30px;margin-left:-2px;background:#8b929b}.scale .rec{width:14px;height:14px;bottom:6px;margin-left:-7px;border-radius:50%;background:#111}
-tbody tr[data-i]{cursor:pointer}tbody tr[data-i]:hover{background:#f1f5fa}td:nth-child(2){text-align:left}</style>"""
+tbody tr[data-i]{cursor:pointer}tbody tr[data-i]:hover{background:#f1f5fa}#list td:nth-child(2),#list th:nth-child(2){text-align:left}</style>"""
 
 
 def planes(x) -> bytes:
@@ -85,7 +85,7 @@ def main():
     options = "".join(f"<option>{html.escape(n)}</option>" for n in sorted(c["name"]))
     ver, sc = t["verdicts"], t["scores"]
     pc = lambda x: f"{100 * x:.0f}%"  # noqa: E731
-    controls = f"""{CSS}<div class="ask"><label>Council that looks after the roads<select id="go"><option value="">all of England</option>{options}</select></label><label>Name or number of the road<input id="road" placeholder="such as Lower Road or A2"></label><button id="find" type="button">Show</button>
+    controls = f"""{CSS}<div class="ask"><label>Council that looks after the roads<select id="go"><option value="">all of England</option>{options}</select></label><label>Name or number of the road<input id="road" placeholder="Lower Road, or A2"></label><button id="find" type="button">Show</button>
 <label>On the map<select id="show"><option value="more">more than expected</option><option value="all">every stretch with a record</option></select></label></div><p class="lede" id="state" role="status">Opening the data ...</p>"""
     top = {"The police record alone": sc["past_record"], "Plain blend: average for the kind of road": sc["plain_blend"], "This tool: blend with the formula": sc["formula_blend"], "Machine learning, blended": sc["trees_blend"]}
     share = "top_5pct_of_length_holds"
@@ -94,8 +94,8 @@ def main():
 <h2>How many recorded collisions does it take?</h2><p class="lede">A typical stretch of 0.8 to 1.2 km. "Expected" is for five years. The next column is how many the police must have recorded there before this tool says "more than expected". On most minor roads one or two collisions do not settle it, and none does not either.</p>"""
     tk = takes()
     body += table(["Kind of road", "Stretches", "Expected", "Recorded to say more", "Have no record at all"], [[f"{tool.GROUPS[x['group']][0].upper()}{tool.GROUPS[x['group']][1:]} {'in a built-up area' if x['town'] else 'in the country'}", f"{x['stretches']:,}", num(x["expected"]), x["needed"], pc(x["none"])] for x in tk])
-    body += f"""<h2>Does the verdict mean anything later?</h2><p class="lede">We gave the tool only the records of 2021 to 2023 in {t['authorities']} councils, with a formula made in other councils, and looked at what the police recorded there in 2024 and 2025. Stretches called "more than expected" went on to have {ver[MORE]['later_against_expected']:.1f} times the expected number. But they did not keep up the pace of their own record: they had {pc(ver[MORE]['later_against_the_pace_of_the_record'])} of it.</p>"""
-    body += table(["Kind of road", "Stretches tested", "Called more", "Later, against expected", "Too thin to judge", "Range held (built for 80%)"], more_part)
+    body += f"""<h2>Does the verdict mean anything later?</h2><p class="lede">We gave the tool only the records of 2021 to 2023 in {t['authorities']} councils, with a formula made in other councils, and looked at what the police recorded there in 2024 and 2025. Stretches called "more than expected" went on to have {ver[MORE]['later_against_expected']:.1f} times the expected number. But they did not keep up the pace of their own record: they had {pc(ver[MORE]['later_against_the_pace_of_the_record'])} of it. The range is built to hold 80% of later counts.</p>"""
+    body += table(["Kind of road", "Stretches tested", "Called more", "Later, against expected", "Too thin to judge", "Range held"], more_part)
     body += f"""<h2>How good is it against simpler ways?</h2><p class="lede">Each way ranks all roads by collisions per km. The bars show how many of the later collisions fell on the 5% of road length it put first. More is better. The gain over a plain blend is small, and machine learning added almost nothing, so this tool uses a formula anyone can read.</p>"""
     body += bars([(k, x[share], k != "This tool: blend with the formula") for k, x in top.items()], top=max(x[share] for x in top.values()), fmt="{:.1%}")
     body += f"""<h2>What this cannot tell you</h2><ul class="lede"><li>{html.escape(tool.RECORD)}</li><li>That a road is safe or dangerous, or why collisions happened. "Fewer than expected" is not a clean bill of health.</li><li>Whether a road is only busy. Traffic is known here for nearly all motorways and A roads, and for almost no minor road.</li><li>What changed on the road since 2021, such as a new speed limit or crossing.</li><li>Anything about Staffordshire and Stoke-on-Trent, where the police record is incomplete up to 2023. The page shows the record there and gives no verdict.</li>
@@ -109,7 +109,7 @@ def main():
                (f"{ver[MORE]['later_against_expected']:.1f} times", f"the expected number is what such stretches went on to have in the test. They had only {pc(ver[MORE]['later_against_the_pace_of_the_record'])} of the pace of their own record")],
         data=data,
         map_js=(ROOT / "scripts/page.js").read_text(encoding="utf-8"),
-        legend_html=legend([("#e2571a", "more than expected"), ("#5b7ea6", "too thin to judge"), ("#0f9d7a", "fewer than expected")]),
+        legend_html=legend([("#e2571a", "more than expected"), ("#747c87", "too thin to judge"), ("#257de0", "fewer than expected"), ("#9a5fc0", "no verdict (Staffordshire)")]),
         body=body,
         footer="Injury collisions recorded by the police, 1 January 2021 to 31 December 2025. Roads from OS Open Roads, October 2026, cut into stretches of up to about 1.5 km. Traffic is the average of 2021 to 2025. Contains Department for Transport data licensed under the Open Government Licence v3.0. Contains OS data &copy; Crown copyright and database right 2026. "
         "Contains Royal Mail data &copy; Royal Mail copyright and database right 2026. Source: Office for National Statistics licensed under the Open Government Licence v3.0. Built by Air &amp; Flood Consultants. Code: Apache 2.0.",

@@ -1,7 +1,8 @@
 // The demo page. DATA is written by scripts/make_map.py; map, tip and L come from scripts/page.py.
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[<&>"]/g,c=>({'<':'&lt;','&':'&amp;','>':'&gt;','"':'&quot;'}[c]));
 const MORE='more than expected',FEWER='fewer than expected',THIN='too thin to judge';
-const COLOUR={[MORE]:'#e2571a',[THIN]:'#5b7ea6',[FEWER]:'#0f9d7a'};
+// no green: "fewer" does not mean safe
+const NONE='#9a5fc0',COLOUR={[MORE]:'#e2571a',[THIN]:'#747c87',[FEWER]:'#257de0'};
 const num=x=>x<0.05?'under 0.1':x<9.95?x.toFixed(1):Math.round(x).toLocaleString('en-GB');
 const long=m=>m<1000?m+' m':(m/1000).toFixed(1)+' km';
 
@@ -46,23 +47,23 @@ function draw(){
  $('note').textContent=all&&!fine?'Zoom in to see all stretches with a record. From here only those with more than expected are shown.':'';
  for(let r=Math.floor(b.getSouth()*2e4/2000);r<=Math.floor(b.getNorth()*2e4/2000);r++)for(let c=Math.floor(b.getWest()*2e4/3000);c<=Math.floor(b.getEast()*2e4/3000);c++)for(const i of S.cell.get(r*10000+c)||[]){
   const v=see(i).verdict;if(!(v===MORE||all&&fine))continue;
-  const o={color:COLOUR[v]||'#8a8a8a',weight:z>=14?6:z>=12?4:3,opacity:.85};
+  const o={color:COLOUR[v]||NONE,weight:z>=14?6:z>=12?4:3,opacity:.85};
   const x=z>=10?L.polyline(line(i),o):L.circleMarker(mid(i),{radius:z>=8?2.5:1.4,stroke:false,fillColor:o.color,fillOpacity:.75});
   x.on('click',()=>open(i,false)).bindTooltip(()=>tip({Road:label(i),Recorded:S.recorded[i],'Expected on roads like it':num(S.expected[i])}));x.addTo(drawn)}
 }
 function open(i,go=true){
  const x=see(i),n=S.recorded[i],top=Math.max(x.hi,n,S.expected[i])*1.08,p=v=>(100*v/top).toFixed(1)+'%',c=DATA.councils[S.council[i]];
- mark.clearLayers();L.polyline(line(i),{color:'#111',weight:12,opacity:.35}).addTo(mark);L.polyline(line(i),{color:COLOUR[x.verdict]||'#8a8a8a',weight:6}).addTo(mark);
+ mark.clearLayers();L.polyline(line(i),{color:'#111',weight:12,opacity:.35}).addTo(mark);L.polyline(line(i),{color:COLOUR[x.verdict]||NONE,weight:6}).addTo(mark);
  if(go)map.fitBounds(L.latLngBounds(line(i).flat()).pad(.8),{maxZoom:16,animate:false});
  const say=x.verdict===MORE?'More than expected on roads like it':x.verdict===FEWER?'Fewer than expected on roads like it':x.verdict?'Too thin to judge':'No verdict: the police record here is incomplete';
- $('answer').innerHTML=`<h2 style="margin-top:0">${esc(label(i))}, ${esc(c[0])}</h2><p class="lede" style="margin-bottom:10px">${esc(kind(i))}, ${long(S.metres[i])}. Records of 2021 to 2025.</p><p style="margin:0 0 12px"><b style="color:${COLOUR[x.verdict]||'#555'};font-size:20px">${say}</b></p>
+ $('answer').innerHTML=`<h2 style="margin-top:0">${esc(label(i))}, ${esc(c[0])}</h2><p class="lede" style="margin-bottom:10px">${esc(kind(i))}, ${long(S.metres[i])}. Records of 2021 to 2025.</p><p style="margin:0 0 12px"><b style="color:${COLOUR[x.verdict]||NONE};font-size:20px">${say}</b></p>
 <div class="three"><div><b>${n.toLocaleString('en-GB')}</b><span>recorded injury ${n===1?'collision':'collisions'}${n?`, ${S.serious[i]} fatal or serious`:''}</span></div><div><b>${num(S.expected[i])}</b><span>expected on roads like it</span></div>${x.verdict?`<div><b>${num(x.mid)}</b><span>blend of the two, range ${num(x.lo)} to ${num(x.hi)}</span></div>`:''}</div>
 ${x.verdict?`<div class="scale" role="img" aria-label="Recorded ${n}, expected ${num(S.expected[i])}, blend ${num(x.mid)}, range ${num(x.lo)} to ${num(x.hi)}"><i class="range" style="left:${p(x.lo)};width:${p(x.hi-x.lo)}"></i><i class="mid" style="left:${p(x.mid)}"></i><i class="exp" style="left:${p(S.expected[i])}"></i><i class="rec" style="left:${p(n)}"></i></div>
 <div class="legend"><span><i style="background:#111;border-radius:50%"></i>recorded</span><span><i style="background:#8b929b;width:4px"></i>expected</span><span><i style="background:var(--s1)"></i>blend, with its range</span></div>`:''}
 <ul class="lede" style="margin:12px 0 0;padding-left:20px">${x.verdict?`<li>Against roads like it in ${esc(c[0])} only: ${num(S.expected[i]*level(i))} expected, ${here(i).verdict}.</li><li>It takes ${needed(S.expected[i],S.spread[i])} recorded in five years to say "more than expected" here, and ${needed(S.expected[i]*level(i),S.spreadHere[i])} against roads in the same council.</li>`:`<li>${esc(DATA.words.staffs)}</li>`}<li>${esc(DATA.words.record)}</li><li>${esc(S.traffic[i]?DATA.words.traffic.replace('{:,}',(Math.round(S.traffic[i]/10)*100).toLocaleString('en-GB')):DATA.words.no_traffic)}</li>${x.verdict?`<li>${esc(c[2])}</li>`:''}${S.metres[i]<100?`<li>${esc(DATA.words.short)}</li>`:''}<li>${esc(DATA.words.not_safe)}</li></ul>`;
 }
 function rows(list,caption){
- $('list').innerHTML=list.length?`<p class="lede" style="margin:0 0 8px">${caption}</p><div class="wrap"><table><thead><tr><th>Road</th><th>Kind</th><th>Length</th><th>Recorded</th><th>Expected</th><th>Blend</th><th>Range</th><th>Against England</th><th>Against the same council</th></tr></thead><tbody>${list.map(i=>{const x=see(i);return`<tr data-i="${i}" tabindex="0"><td><a href="#map">${esc(label(i))}</a></td><td>${esc(kind(i))}</td><td>${long(S.metres[i])}</td><td>${S.recorded[i]}</td><td>${num(S.expected[i])}</td><td>${x.verdict?num(x.mid):''}</td><td>${x.verdict?num(x.lo)+' to '+num(x.hi):''}</td><td>${x.verdict||'no verdict'}</td><td>${x.verdict?here(i).verdict:'no verdict'}</td></tr>`}).join('')}</tbody></table></div>`:`<p class="lede">${caption}</p>`;
+ $('list').innerHTML=list.length?`<p class="lede" style="margin:0 0 8px">${caption}</p><div class="wrap"><table><thead><tr><th>Road</th><th>Kind</th><th>Length</th><th>Recorded</th><th>Expected</th><th>Blend</th><th>Range</th><th>Against England</th><th>Same council</th></tr></thead><tbody>${list.map(i=>{const x=see(i);return`<tr data-i="${i}" tabindex="0"><td><a href="#map">${esc(label(i))}</a></td><td>${esc(kind(i))}</td><td>${long(S.metres[i])}</td><td>${S.recorded[i]}</td><td>${num(S.expected[i])}</td><td>${x.verdict?num(x.mid):''}</td><td>${x.verdict?num(x.lo)+' to '+num(x.hi):''}</td><td>${x.verdict||'no verdict'}</td><td>${x.verdict?here(i).verdict:'no verdict'}</td></tr>`}).join('')}</tbody></table></div>`:`<p class="lede">${caption}</p>`;
  $('list').querySelectorAll('tr[data-i]').forEach(r=>{r.onclick=e=>{e.preventDefault();open(+r.dataset.i);$('map').scrollIntoView({block:'start'})};r.onkeydown=e=>{if(e.key==='Enter')r.onclick(e)}});
 }
 const SHORTER={rd:'road',st:'street',ln:'lane',ave:'avenue',av:'avenue',cl:'close',dr:'drive',cres:'crescent',ct:'court',pl:'place',sq:'square',gdns:'gardens',hwy:'highway'};
@@ -73,7 +74,7 @@ function council(move=true){
  const name=DATA.councils[c][0],all=[];for(let i=0;i<S.n;i++)if(S.council[i]===c)all.push(i);
  if(want){
   const hit=all.filter(i=>plain(S.names[S.number[i]])===want||plain(S.names[S.name[i]])===want).sort((a,b)=>S.recorded[b]-S.recorded[a]||a-b);
-  rows(hit.slice(0,60),hit.length?`${hit.length} ${hit.length===1?'stretch':'stretches'} of ${esc($('road').value)} in ${esc(name)} with a record, or with one or more expected${hit.length>60?', the first 60 here':''}. ${hit.length>1?'Roads in different places can share a name. ':''}Other stretches of it have no recorded injury collision in five years, and are too thin to judge.`:`No stretch of a road called ${esc($('road').value)} in ${esc(name)} has a recorded injury collision in 2021 to 2025, or no road there has that name on the map. Either way there is too little to judge it by.`);
+  rows(hit.slice(0,60),hit.length?`${hit.length} ${hit.length===1?'stretch':'stretches'} of ${esc($('road').value)} in ${esc(name)} with a record, or with one or more expected${hit.length>60?', the first 60 here':''}. ${hit.length>1?'Roads in different places can share a name. ':''}Other stretches of it have no recorded injury collision in five years${DATA.incomplete.includes(c)?'':', and are too thin to judge'}.`:`No stretch of a road called ${esc($('road').value)} in ${esc(name)} has a recorded injury collision in 2021 to 2025, or no road there has that name on the map. Either way there is too little to judge it by.`);
   if(hit.length&&move)open(hit[0]);return}
  const more=i=>here(i).mid-S.expected[i]*level(i),over=DATA.incomplete.includes(c)?[]:all.filter(i=>here(i).verdict===MORE).sort((a,b)=>more(b)-more(a)||a-b);
  rows(over.slice(0,20),DATA.incomplete.includes(c)?esc(DATA.words.staffs):`${over.length.toLocaleString('en-GB')} of ${DATA.councils[c][3].toLocaleString('en-GB')} stretches in ${esc(name)} have more than expected on roads like them in the same council. ${over.length>20?'The 20':'Those'} where the blend is furthest above that. This is a list of places to look at first, not of dangerous roads. Many may only be busy.`);

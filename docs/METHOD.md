@@ -25,7 +25,7 @@ The tool sets three numbers side by side: the **record**, the **expected number*
 
 **Roads.** OS Open Roads, October 2026. We leave out private drives and back alleys ("restricted local access" and "secondary access" roads) and guided busways.
 
-**Traffic.** DfT's average vehicles a day. A stretch of a numbered road takes the figure of the nearest count point on the same road number, if one is within 5 km. That gives a figure to 95% of A road stretches, 15% of B road stretches and no C or unclassified road. Many of these figures are DfT's own estimates.
+**Traffic.** DfT's average vehicles a day. A stretch of a numbered road takes the figure of the nearest count point on the same road number, if one is within 5 km. That gives a figure to 95% of A road stretches, 15% of B road stretches and no C or unclassified road. Many of these figures are DfT's own estimates. A slip road or a roundabout gets the traffic of its main road, not its own.
 
 **Homes and shops near by.** We count postcodes in squares of 300 m, 500 m and about 2 km around the road. They stand in for how built-up a place is. A road is "in a built-up area" here if there are 10 postcodes or more in the 500 m square, on average along it. This is not the official definition of urban.
 

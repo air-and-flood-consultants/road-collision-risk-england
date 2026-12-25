@@ -102,8 +102,12 @@ def test_the_numbers_in_the_readme():
         f"held {pct(T['range_held'])} of the later counts",
         f"from {a['lowest'][1]:.1f} times the formula in {a['lowest'][0]} to {a['highest'][1]:.1f} times in {a['highest'][0]}",
         f"{T['authorities']} councils",
+        "London has {} on {} stretches, Birmingham {} on {} and York {} on {}".format(*(f"{U['places'][p][k]:,}" for p in ("London", "Birmingham", "York") for k in ("more", "stretches"))),
+        f"{U['short']['more']:,} of the stretches called \"more than expected\" are under 100 m long",
     ], "README.md")
-    manchester = tables.councils().query("'E08000001' <= code <= 'E08000010'").against_expected
+    need = {(tool.GROUPS[x["group"]], x["town"]): x["needed"] for x in M["page"]["takes"]}
+    same([f"1 km of A road in a built-up area needs {need['A road', True]} recorded in five years", f"An unclassified road there needs {need['unclassified road', True]}, and a C road in the country {need['C road', False]}."], "README.md")
+    manchester =tables.councils().query("'E08000001' <= code <= 'E08000010'").against_expected
     assert len(manchester) == 10
     same([f"All ten councils of Greater Manchester have {pct(manchester.min())} to {pct(manchester.max())} of what"], "README.md")
 

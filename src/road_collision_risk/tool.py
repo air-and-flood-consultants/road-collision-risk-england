@@ -20,7 +20,7 @@ STAFFORDSHIRE = ("Staffordshire", "Stoke-on-Trent")
 
 RECORD = "It counts only collisions where the police recorded an injury. Crashes with damage only, near misses and injuries nobody reported are not in it. If the police did not record it, this tool cannot see it either."
 NO_TRAFFIC = "Traffic on this road is not in the sums, because no count is at hand. A figure above the expected one may only mean that the road is busy."
-TRAFFIC = "The expected number allows for about {:,} vehicles a day, from the nearest count point on the same road number. That point can be up to 5 km away, so the road here may be busier or quieter. A figure above the expected one may still only mean that the road is busy."
+TRAFFIC = "The expected number allows for about {:,} vehicles a day, from the nearest count point on the same road number. For a slip road or a roundabout that is the main road. That point can be up to 5 km away, so the road here may be busier or quieter. A figure above the expected one may still only mean that the road is busy."
 NOT_SAFE = "It does not say that a road is safe or dangerous, or why the collisions happened. It cannot see changes to the road made since 2021."
 MIDDLE = "The place is the middle of a postcode, to the nearest 100 m. Check that this is the road you mean."
 SHORT = "This stretch is under 100 m long, so one collision placed a few metres off changes its record. Look at the whole road or the junction."

@@ -77,7 +77,7 @@ def _council(r):
     print(f"  {r['no_record']:,} have no record. Against roads like them in the same council, {r['too_thin_to_judge']:,} are too thin to judge, {r['more_than_expected']:,} have more than expected, {r['fewer_than_expected']:,} fewer.\n")
     for k, x in enumerate(r["list"], 1):
         c = x["in_the_council"]
-        print(f"{k:3}. {x['road']}, {x['kind']}, {_length(x['metres'])}, middle at {x['middle'][0]} {x['middle'][1]}: {x['recorded']['collisions']} recorded, {num(c['expected'])} expected, blend {num(c['likely']['middle'])} ({num(c['likely']['low'])} to {num(c['likely']['high'])}). Against England: {x['verdict']}.")
+        print(f"{k:3}. {x['road']}, {x['kind']}, {_length(x['metres'])}, middle at {x['middle'][0]} {x['middle'][1]}: {x['recorded']['collisions']} recorded, {num(c['expected'])} expected, blend {num(c['likely']['middle'])} ({num(c['likely']['low'])} to {num(c['likely']['high'])}). Against England: {x['verdict']}.{' Under 100 m: look at the whole road.' if x['metres'] < 100 else ''}")
 
 
 def _sheet(r, path):
@@ -87,7 +87,7 @@ def _sheet(r, path):
         w.writerow(["road", "kind", "council", "metres", "middle_easting", "middle_northing", "recorded_5_years", "fatal_or_serious", "expected_5_years", "blend", "range_low", "range_high", "verdict_against_england", "expected_in_the_council", "verdict_in_the_council", "vehicles_a_day_if_known", "read_this"])
         for x in r["list"] if "list" in r else r["stretches"]:
             k, c, none = x["likely"], x["in_the_council"], "no verdict, record incomplete"
-            w.writerow([x["road"], x["kind"], x["council"], x["metres"], *x["middle"], x["recorded"]["collisions"], x["recorded"]["fatal_or_serious"], round(x["expected"], 2), round(k["middle"], 2), round(k["low"], 2), round(k["high"], 2), x["verdict"] or none, round(c["expected"], 2) if c else "", c["verdict"] if c else none, x["vehicles_a_day"] or "not known", caution])
+            w.writerow([x["road"], x["kind"], x["council"], x["metres"], *x["middle"], x["recorded"]["collisions"], x["recorded"]["fatal_or_serious"], round(x["expected"], 2), round(k["middle"], 2), round(k["low"], 2), round(k["high"], 2), x["verdict"] or none, round(c["expected"], 2) if c else "", c["verdict"] if c else none, x["vehicles_a_day"] or "not known", ("Under 100 m long, so look at the whole road. " if x["metres"] < 100 else "") + caution])
         if not (r["list"] if "list" in r else r["stretches"]):
             w.writerow(["none found", *[""] * 15, caution])
 
