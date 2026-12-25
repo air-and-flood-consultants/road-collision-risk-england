@@ -9,7 +9,7 @@ import pytest
 
 from road_collision_risk import cli, tables, tool
 from road_collision_risk.cli import num
-from road_collision_risk.model import FEWER, MORE, THIN
+from road_collision_risk.model import FEWER, MORE, THIN, blend, verdict
 
 ROOT = Path(__file__).resolve().parents[1]
 M = json.loads((ROOT / "results/metrics.json").read_text())
@@ -34,7 +34,7 @@ def ranks():
 
 def kinds():
     g = lambda x: x["compared"]["formula_against_plain"]  # noqa: E731
-    return table(["Kind of road", "Stretches tested", "Called more", "Later, against expected", "Too thin to judge", "Range held", "Gain over the plain blend"],
+    return table(["Kind of road", "Stretches tested", "Called more", "Later, against expected", "Too thin to judge", "Wider next-count range held", "Gain over the plain blend"],
                  [[n, f"{T['parts'][k]['stretches']:,}", f"{T['parts'][k]['verdicts'][MORE]['stretches']:,}", f"{T['parts'][k]['verdicts'][MORE]['later_against_expected']:.1f} times", pct(T["parts"][k]["verdicts"][THIN]["share"]), pct(T["parts"][k]["range_held"]), pct(g(T["parts"][k])["by"], 1)] for k, n in PARTS.items()])
 
 
@@ -57,7 +57,7 @@ def moves():
 
 def whole():
     rows = {"as_used": "As the tool does it", "as_if_independent": "As if stretches had nothing in common", "as_if_one": "As if all stretches shared one luck"}
-    return table(["Whole roads", "Range held", "Range held where one or more expected", "Called more", "Later, against expected"], [[n, pct(W[k]["range_held"]), pct(W[k]["range_held_where_one_or_more_expected"]), f"{W[k][MORE]['roads']:,}", f"{W[k][MORE]['later_against_expected']:.1f} times"] for k, n in rows.items()])
+    return table(["Whole roads", "Wider next-count range held", "The same where one or more expected", "Called more", "Later, against expected"], [[n, pct(W[k]["range_held"]), pct(W[k]["range_held_where_one_or_more_expected"]), f"{W[k][MORE]['roads']:,}", f"{W[k][MORE]['later_against_expected']:.1f} times"] for k, n in rows.items()])
 
 
 TABLES = {"ranks": (ranks, "README.md"), "kinds": (kinds, "README.md"), "groups": (groups, "docs/METHOD.md"), "readings": (readings, "docs/METHOD.md"), "moves": (moves, "docs/METHOD.md"), "whole": (whole, "docs/METHOD.md")}
@@ -81,6 +81,28 @@ def same(words, name):
 
 BY = {k: g["by"] for k, g in T["compared"].items()}
 PART = lambda k: T["parts"][k]  # noqa: E731
+SHOWN = T["shown_range_where_five_or_more_recorded"]
+
+
+@pytest.mark.parametrize("name", ["README.md", "docs/METHOD.md", "docs/index.html"])
+def test_the_80_percent_never_stands_beside_the_range_that_is_shown(name):
+    """What held 80% of later counts is a wider range, for the next count. The range in the answers is for the long-run number."""
+    words = re.sub(r"<script.*?</script>", " ", text(name), flags=re.S)
+    parts = [" ".join(re.sub(r"<[^>]+>", " ", p).lower().split()) for p in re.split(r"\n|</p>|</tr>|</li>", words)]
+    about = [p for p in parts if re.search(r"\brange\b", p) and re.search(r"\bheld\b|\bto hold\b|\bholds\b", p)]
+    assert about and all("next count" in p or "next-count" in p for p in about), about
+    assert all("long-run" in p or "next-count" in p or "next count" in p for p in about)
+
+
+def test_more_than_expected_is_a_verdict_and_not_a_count():
+    """A stretch with a record a little above the expected number is not "more than expected", so the words must not say that it had more."""
+    s, c = tables.stretches(), tables.councils()
+    judged = ~c.record_incomplete.loc[s.authority].to_numpy()
+    more = (verdict(blend(s.recorded, s.expected, s.spread)[3]) == MORE) & judged
+    assert more.sum() == U["verdicts"][MORE]["stretches"] and (s.recorded[more] > s.expected[more]).all()
+    assert ((s.recorded > s.expected) & judged).sum() == U["recorded_above_expected"] > 5 * more.sum()
+    for name in ("README.md", "docs/index.html"):
+        assert not re.search(r"stretches[^.<]{0,40} ha(ve|d) more (recorded )?(collisions )?than expected", text(name)), name
 
 
 def test_the_numbers_in_the_readme():
@@ -90,8 +112,10 @@ def test_the_numbers_in_the_readme():
     same([
         f"{U['no_record_stretches']:,} of {U['stretches']:,} stretches ({pct(U['no_record'])})",
         f"On {pct(U['verdicts'][THIN]['share'])} of all stretches the record is too thin to judge",
-        f"{U['verdicts'][MORE]['stretches']:,} stretches ({pct(U['verdicts'][MORE]['share'], 1)}) have more than expected, and {U['verdicts'][FEWER]['stretches']:,} have fewer",
-        f"{U['in_the_council'][MORE]:,} have more than roads like them in the same council",
+        f"{U['recorded_above_expected']:,} stretches have more on record than expected. On only {U['verdicts'][MORE]['stretches']:,} of them ({pct(U['verdicts'][MORE]['share'], 1)} of all) is the record clear enough",
+        f"It says \"fewer\" on {U['verdicts'][FEWER]['stretches']:,}. Many of the {U['verdicts'][MORE]['stretches']:,} may only be busy",
+        f"Against roads in the same council, the tool says \"more\" on {U['in_the_council'][MORE]:,}",
+        f"the later count fell inside it on only {pct(SHOWN['held'])} of stretches",
         f"{zero['stretches']:,} stretches with nothing on record in 2021 to 2023 had about {zero['later_a_year']:,.0f} injury collisions a year in 2024 and 2025, {pct(zero['later_a_year'] / later)} of all",
         f"{V[MORE]['later_against_expected']:.1f} times the expected number",
         f"{pct(V[MORE]['later_against_the_pace_of_the_record'])} of the pace of their own record",
@@ -102,11 +126,12 @@ def test_the_numbers_in_the_readme():
         f"held {pct(T['range_held'])} of the later counts",
         f"from {a['lowest'][1]:.1f} times the formula in {a['lowest'][0]} to {a['highest'][1]:.1f} times in {a['highest'][0]}",
         f"{T['authorities']} councils",
-        "London has {} on {} stretches, Birmingham {} on {} and York {} on {}".format(*(f"{U['places'][p][k]:,}" for p in ("London", "Birmingham", "York") for k in ("more", "stretches"))),
+        "London has {} of them on {} stretches, Birmingham {} on {} and York {} on {}".format(*(f"{U['places'][p][k]:,}" for p in ("London", "Birmingham", "York") for k in ("more", "stretches"))),
         f"{U['short']['more']:,} of the stretches called \"more than expected\" are under 100 m long",
     ], "README.md")
     need = {(tool.GROUPS[x["group"]], x["town"]): x["needed"] for x in M["page"]["takes"]}
-    same([f"1 km of A road in a built-up area needs {need['A road', True]} recorded in five years", f"An unclassified road there needs {need['unclassified road', True]}, and a C road in the country {need['C road', False]}."], "README.md")
+    urban = next(x for x in M["page"]["takes"] if tool.GROUPS[x["group"]] == "A road" and x["town"])
+    same([f"A typical 1 km of A road in a built-up area needs {need['A road', True]} recorded in five years", f"For 8 in 10 such stretches it is between {urban['needed_low']} and {urban['needed_high']}.", f"A typical unclassified road there needs {need['unclassified road', True]}, and a C road in the country {need['C road', False]}."], "README.md")
     manchester =tables.councils().query("'E08000001' <= code <= 'E08000010'").against_expected
     assert len(manchester) == 10
     same([f"All ten councils of Greater Manchester have {pct(manchester.min())} to {pct(manchester.max())} of what"], "README.md")
@@ -126,6 +151,7 @@ def test_the_numbers_in_the_method():
         f"were {pct(c['trees_against_formula']['by'], 1)} better than the formula", f"lowered the error by only {pct(c['local_against_not']['by'], 1)}",
         f"the formula was {pct(t['formula_against_plain']['by'], 1)} better than the plain blend (95% range", f"trees were {pct(t['trees_against_formula']['by'], 1)} better than the formula",
         f"the blend was {pct(t['blend_against_formula_alone']['by'], 1)} better than the formula without the record",
+        f"held the later count on {pct(SHOWN['held'])} of the {SHOWN['stretches']:,} stretches with five or more recorded in 2021 to 2023, and on {pct(SHOWN['held_with_both_ends_rounded_outwards'])} if both ends",
         f"held {pct(T['range_held'], 1)}", f"from {pct(T['range_held_by_authority']['lowest'][1])} in {T['range_held_by_authority']['lowest'][0]} to {pct(T['range_held_by_authority']['highest'][1])} in {T['range_held_by_authority']['highest'][0]}",
         f"fatal and serious collisions the gain is {pct(fatal['formula_against_plain']['by'], 1)}",
         f"{pct(fatal['scores']['formula_blend'][TOP], 1)} of the later ones, against {pct(fatal['scores']['past_record'][TOP], 1)}",
@@ -135,7 +161,7 @@ def test_the_numbers_in_the_method():
 
 
 def test_the_numbers_on_the_page():
-    same([f"<b>{pct(U['no_record'])}</b>", f"of {U['stretches']:,} stretches of road in England", f"<b>{U['verdicts'][MORE]['stretches']:,}</b>", f"<b>{V[MORE]['later_against_expected']:.1f} times</b>", f"<b>{pct(SCORE['formula_blend'][TOP], 1)}</b>", f"<b>{pct(SCORE['past_record'][TOP], 1)}</b>"], "docs/index.html")
+    same([f"<b>{pct(U['no_record'])}</b>", f"of {U['stretches']:,} stretches of road in England", f"<b>{U['verdicts'][MORE]['stretches']:,}</b>", f"<b>{V[MORE]['later_against_expected']:.1f} times</b>", f"<b>{pct(SCORE['formula_blend'][TOP], 1)}</b>", f"<b>{pct(SCORE['past_record'][TOP], 1)}</b>", f"it held {pct(T['range_held'])} of later counts", f"on only {pct(SHOWN['held'])} of stretches"], "docs/index.html")
 
 
 def test_plain_words():

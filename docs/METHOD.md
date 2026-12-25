@@ -21,7 +21,7 @@ The tool sets three numbers side by side: the **record**, the **expected number*
 
 **Staffordshire and Stoke-on-Trent.** DfT's [list of known data issues](https://www.gov.uk/government/publications/reported-road-casualty-statistics-background-quality-report/road-casualty-statistics-known-data-issues) says that this police force did not send in all its collisions from 2017 to 2023. The file shows 820, 508 and 882 collisions in 2021 to 2023 and 1,498 and 1,654 in 2024 and 2025. We left both councils out of the formula and the test. The tool shows their record and gives no verdict.
 
-**Two other police forces.** The same DfT list says that some records of Avon and Somerset for 2022 may be missing or incomplete, and that some collisions of Greater Manchester came too late for 2021 and 2022. It also says that Greater Manchester and others have pointed to differences in the 2025 figures. DfT gives no size for these gaps. We kept both areas in the formula, the test and the tool.
+**Two other police forces.** The same DfT list says that some records of Avon and Somerset for 2022 may be missing or incomplete, and gives no size for that gap. It says that some collisions of Greater Manchester came too late to be counted around 2021 and 2022, and that the overall totals are not significantly different from those published. By that account, late returns do not explain why the councils there have about half of what roads like theirs have elsewhere. It also says that Greater Manchester and others have pointed to differences in the 2025 figures, which DfT has still to look into. We kept both areas in the formula, the test and the tool.
 
 **Roads.** OS Open Roads, October 2026. We leave out private drives and back alleys ("restricted local access" and "secondary access" roads) and guided busways.
 
@@ -75,7 +75,7 @@ Roads with the same expected number do not all have the same long-run number. Th
 blend = (spread + record) / (spread / expected + 1)
 ```
 
-A small expected number gives the record little weight. The range holds the middle 80% of what the long-run number may be.
+A small expected number gives the record little weight. The range the tool shows is the middle 80% of what the **long-run number** may be. It is not a range for the next count. The next count also has the luck of its years in it, so it needs a wider range. The tool does not show that one, but the test uses it, because only counts can be observed.
 
 **Verdict.** "More than expected" means that the chance of a long-run number above the expected one is at least 90%. "Fewer" means at most 10%. Everything between is "too thin to judge".
 
@@ -83,9 +83,9 @@ On minor roads a few stretches have many collisions and most have none. There an
 
 **Against the same council.** The second comparison multiplies the expected number by what the council's whole record is of its own expected number (with 50 collisions added to both). It has its own spread.
 
-**A whole road.** The tool adds the stretches of a road up. It joins pieces of the same name and number with a gap of up to 400 m between them. The test joined those in one council whose middles are up to 1.6 km apart, which gives nearly the same roads. Stretches of one road are more alike than any two roads, so their luck is partly shared. We fitted how much on 43,640 roads in the choosing councils: 0.5, where 0 is nothing in common and 1 is one shared luck. Then we tested it on 55,911 other roads, those with a name, two stretches or more, and at most 10 km. The choice makes little difference:
+**A whole road.** The tool adds the stretches of a road up, without its slip roads and roundabouts. It says how many of those there are and gives them only where nothing else has the name or number. It joins pieces of the same name and number with a gap of up to 400 m between them. The test joined those in one council whose middles are up to 1.6 km apart, which gives nearly the same roads. Stretches of one road are more alike than any two roads, so their luck is partly shared. We fitted how much on 43,640 roads in the choosing councils: 0.5, where 0 is nothing in common and 1 is one shared luck. Then we tested it on 55,911 other roads, those with a name, two stretches or more, and at most 10 km. The choice makes little difference:
 
-| Whole roads | Range held | Range held where one or more expected | Called more | Later, against expected |
+| Whole roads | Wider next-count range held | The same where one or more expected | Called more | Later, against expected |
 |---|---|---|---|---|
 | As the tool does it | 80% | 79% | 1,808 | 2.0 times |
 | As if stretches had nothing in common | 80% | 78% | 1,583 | 2.0 times |
@@ -124,7 +124,9 @@ What happened later on the stretches of each verdict:
 
 The verdict inside the same council holds up too, though less strongly. Stretches with more than expected there went on to have 1.9 times what roads like them in the same council had.
 
-**The range.** The middle 80% held 80.0% of the later counts. By council that ran from 75% in City of London to 82% in Islington.
+**The range.** The wider range for the next count was built to hold 80% of later counts, and held 80.0%. By council that ran from 75% in City of London to 82% in Islington. The tool does not show this range.
+
+The range it does show is for the long-run number. Brought to two years, it held the later count on 48% of the 6,537 stretches with five or more recorded in 2021 to 2023, and on 72% if both ends are rounded outwards to whole numbers. That is no fault of the range, as it was not made for the next count. But nobody should read it as "8 in 10 later counts will be in here".
 
 **Fatal and serious collisions.** There are far fewer of them. We used the same forecasts times the share that was fatal or serious. For fatal and serious collisions the gain is 2.6%. The top 5% of road length by this tool held 39.9% of the later ones, against 30.4% for the record of fatal and serious collisions alone. So a road should not be ranked by its few serious collisions alone.
 

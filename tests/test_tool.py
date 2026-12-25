@@ -41,6 +41,47 @@ def test_a_road_by_name_in_the_parish_that_raised_it():
     assert min(w["recorded"]["collisions"], w["expected"]) <= w["likely"]["middle"] <= max(w["recorded"]["collisions"], w["expected"])
 
 
+@pytest.mark.parametrize("name,where,km,metres,recorded", [("A23", "529940 159365", 2, 5480, 95), ("A259", "481115 105255", 2, 5308, 20), ("M3", "447295 126395", 2, 5070, 56), ("A57", "53.38, -1.47", 1, 1103, 5)])
+def test_a_road_is_the_road_and_not_its_slip_roads(name, where, km, metres, recorded):
+    """At a junction the nearest piece with the road's number is often a slip road or a roundabout. The answer once held only those."""
+    r = tool.road(name, where, km)
+    w = r["whole"]
+    assert not any(k in x["kind"] for x in r["stretches"] for k in ("slip road", "roundabout"))
+    assert (w["metres"], w["recorded"]["collisions"]) == (metres, recorded) and w["metres_away"] <= 1000 * km
+    assert not w["only_slip_roads_or_roundabouts"] and w["not_counted"]["slip_roads_and_roundabouts"] >= 1
+    assert any(f"with {w['not_counted']['recorded']} recorded" in x and "are not counted" in x for x in r["read_this"])
+    assert "slip" not in tool.stretch(where, name)["kind"] and "roundabout" not in tool.stretch(where, name)["kind"]
+
+
+def test_roundabouts_alone_only_where_there_is_nothing_else(capsys):
+    s = tables.stretches()
+    named = [int(i) for i in np.flatnonzero(np.isin(s.group, tool.RING) & (s.names[s.number] == "") & (s.names[s.name] != ""))]
+    roads = set(s.name[~np.isin(s.group, tool.RING)].tolist())
+    i = next(i for i in named if s.name[i] not in roads)  # a roundabout whose name no road has
+    e, n = tables.shape_of(i)[0][0]
+    r = tool.road(s.names[s.name[i]], f"{e} {n}")
+    assert r["whole"]["only_slip_roads_or_roundabouts"] and any("not an answer for the road itself" in x for x in r["read_this"])
+    assert cli.main(["road", s.names[s.name[i]], f"{e} {n}"]) == 0 and "not the road itself" in capsys.readouterr().out
+
+
+def test_a_road_further_away_than_asked_says_so(capsys):
+    r = tool.road("M3", "447295 126395", 0.1)
+    assert r["whole"]["metres_away"] == 177 and any("No part of the road lies within 0.1 km" in x for x in r["read_this"])
+    assert cli.main(["road", "M3", "447295 126395", "--km", "0.1"]) == 0 and "further than the 0.1 km asked for" in capsys.readouterr().out
+
+
+def test_the_range_shown_never_borrows_the_score_of_the_other_one(capsys):
+    """The test scored a wider range, for the next count. The range in the answer is for the long-run number."""
+    for ask in (["road", "Lower Road", "51.3405, 0.8060", "--km", "3"], ["place", "51.5010, -0.1246"]):
+        assert cli.main(ask) == 0
+        said = capsys.readouterr().out
+        assert "long-run range" in said and tool.RANGE in said
+        assert all("next count" in x for x in said.splitlines() if "held" in x)
+    for r in (tool.road("A2", "51.3385, 0.8130"), tool.stretch("51.5055, -0.0754")):
+        assert "range_held" not in r["tested"] and r["tested"]["about_the_range"] == tool.RANGE
+        assert 0.7 < r["tested"]["wider_next_count_range_held"] < 0.9
+
+
 def test_every_answer_says_what_it_cannot_see():
     for r in (tool.road("A2", "ME9 9EQ") if tables.postcode("ME9 9EQ") else tool.road("A2", "51.3385, 0.8130"), tool.stretch("51.5055, -0.0754"), tool.council("Kent", 3)):
         assert tool.RECORD in r["read_this"] and tool.NOT_SAFE in r["read_this"]
@@ -87,8 +128,10 @@ def test_staffordshire_gets_no_verdict():
 
 def test_police_forces_with_smaller_gaps_are_named():
     c = tables.councils()
+    late = {n for k, n in c["name"].items() if "not significantly different from those published" in tool._council_words(c.loc[k])}
+    assert late == {"Bolton", "Bury", "Manchester", "Oldham", "Rochdale", "Salford", "Stockport", "Tameside", "Trafford", "Wigan"}
     said = {n for k, n in c["name"].items() if "may be missing" in tool._council_words(c.loc[k])}
-    assert said == {"Bolton", "Bury", "Manchester", "Oldham", "Rochdale", "Salford", "Stockport", "Tameside", "Trafford", "Wigan", "Bath and North East Somerset", "Bristol, City of", "North Somerset", "South Gloucestershire", "Somerset"}
+    assert said == {"Bath and North East Somerset", "Bristol, City of", "North Somerset", "South Gloucestershire", "Somerset"}
 
 
 def test_councils():

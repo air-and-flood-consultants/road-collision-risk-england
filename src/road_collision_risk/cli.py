@@ -35,7 +35,7 @@ def _answer(r):
         print("  No verdict:                the police record here is incomplete")
     else:
         c = r["in_the_council"]
-        print(f"  Blend of the two:          {num(x['middle'])}, range {num(x['low'])} to {num(x['high'])}")
+        print(f"  Blend of the two:          {num(x['middle'])}, long-run range {num(x['low'])} to {num(x['high'])}")
         print(f"  Verdict:                   {r['verdict'].upper()}")
         print(f"  In the same council:       {num(c['expected'])} expected, {c['verdict']}")
         print(f"  It takes {r['needed_for_more_than_expected']} recorded in five years to say \"{MORE}\" here, and {c['needed_for_more_than_expected']} against roads in the same council.")
@@ -48,7 +48,8 @@ def _notes(r):
 
 
 def _tested(t):
-    print(f"\nHow good is it? Tested on {t['roads']} in councils left out: the range held {100 * t['range_held']:.0f}% of later counts (built to hold 80%).")
+    print(f"\nHow good is it? Tested on {t['roads']} in councils left out.")
+    print(f"  {t['about_the_range']} That wider range for the next count held {100 * t['wider_next_count_range_held']:.0f}% of the later counts, and was built to hold 80%.")
     if t["stretches_called_more"]:
         print(f"  The {t['stretches_called_more']:,} {t['unit']} called \"{MORE}\" went on to have {t['more_later_against_expected']:.1f} times the expected number.")
 
@@ -62,11 +63,12 @@ def _place(r):
 
 def _road(r):
     w = r["whole"]
-    print(f"{w['road']}, {w['council']}: {w['stretches']} {'stretch' if w['stretches'] == 1 else 'stretches'}, {_length(w['metres'])} together, within {r['km']:g} km of {r['place']}.\n")
-    print("The road as a whole:")
+    where = f"within {r['km']:g} km of {r['place']}, the nearest {_length(w['metres_away'])} away" if w["metres_away"] <= r["km"] * 1000 else f"the nearest {_length(w['metres_away'])} from {r['place']}, further than the {r['km']:g} km asked for"
+    print(f"{w['road']}, {w['council']}: {w['stretches']} {'stretch' if w['stretches'] == 1 else 'stretches'}, {_length(w['metres'])} together, {where}.\n")
+    print("Only slip roads or roundabouts were found, not the road itself. Taken together:" if w["only_slip_roads_or_roundabouts"] else "The road as a whole, without slip roads and roundabouts:")
     _answer(w)
     if w["stretches"] > 1:
-        print("\nStretch by stretch, nearest first:")
+        print("\nStretch by stretch, nearest first, with the long-run range in brackets:")
         for x in r["stretches"]:
             print(f"  {x['road']}, {_length(x['metres'])}, {x['metres_away']} m away, middle at {x['middle'][0]} {x['middle'][1]}: {x['recorded']['collisions']} recorded, {num(x['expected'])} expected, blend {num(x['likely']['middle'])} ({num(x['likely']['low'])} to {num(x['likely']['high'])}). {(x['verdict'] or 'no verdict').capitalize()}.")
 
@@ -74,17 +76,17 @@ def _road(r):
 def _council(r):
     kinds = {"all": "stretches of road", "main": "stretches of main road", "minor": "stretches of other road"}[r["kind"]]
     print(f"{r['council']}, {r['years']}: {r['recorded']:,} injury collisions on {r['stretches']:,} {kinds}. Roads like them in the rest of England would have {r['expected']:,.0f}.")
-    print(f"  {r['no_record']:,} have no record. Against roads like them in the same council, {r['too_thin_to_judge']:,} are too thin to judge, {r['more_than_expected']:,} have more than expected, {r['fewer_than_expected']:,} fewer.\n")
+    print(f"  {r['no_record']:,} have no record. Against roads like them in the same council, {r['too_thin_to_judge']:,} are too thin to judge, {r['more_than_expected']:,} are called more than expected, {r['fewer_than_expected']:,} fewer. In the list, the numbers in brackets are the long-run range.\n")
     for k, x in enumerate(r["list"], 1):
         c = x["in_the_council"]
         print(f"{k:3}. {x['road']}, {x['kind']}, {_length(x['metres'])}, middle at {x['middle'][0]} {x['middle'][1]}: {x['recorded']['collisions']} recorded, {num(c['expected'])} expected, blend {num(c['likely']['middle'])} ({num(c['likely']['low'])} to {num(c['likely']['high'])}). Against England: {x['verdict']}.{' Under 100 m: look at the whole road.' if x['metres'] < 100 else ''}")
 
 
 def _sheet(r, path):
-    caution = "Police-recorded injury collisions 2021 to 2025 only, no damage-only crashes or near misses. More than expected may only mean a busy road. This does not say that a road is safe or dangerous. AFC open tool, data to 31 December 2025"
+    caution = "Police-recorded injury collisions 2021 to 2025 only, no damage-only crashes or near misses. More than expected may only mean a busy road. The range is for the long-run number, not for the next count. This does not say that a road is safe or dangerous. AFC open tool, data to 31 December 2025"
     with open(path, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
-        w.writerow(["road", "kind", "council", "metres", "middle_easting", "middle_northing", "recorded_5_years", "fatal_or_serious", "expected_5_years", "blend", "range_low", "range_high", "verdict_against_england", "expected_in_the_council", "verdict_in_the_council", "vehicles_a_day_if_known", "read_this"])
+        w.writerow(["road", "kind", "council", "metres", "middle_easting", "middle_northing", "recorded_5_years", "fatal_or_serious", "expected_5_years", "blend", "long_run_range_low", "long_run_range_high", "verdict_against_england", "expected_in_the_council", "verdict_in_the_council", "vehicles_a_day_if_known", "read_this"])
         for x in r["list"] if "list" in r else r["stretches"]:
             k, c, none = x["likely"], x["in_the_council"], "no verdict, record incomplete"
             w.writerow([x["road"], x["kind"], x["council"], x["metres"], *x["middle"], x["recorded"]["collisions"], x["recorded"]["fatal_or_serious"], round(x["expected"], 2), round(k["middle"], 2), round(k["low"], 2), round(k["high"], 2), x["verdict"] or none, round(c["expected"], 2) if c else "", c["verdict"] if c else none, x["vehicles_a_day"] or "not known", ("Under 100 m long, so look at the whole road. " if x["metres"] < 100 else "") + caution])
@@ -102,7 +104,7 @@ def main(argv=None):
     a.add_argument("--km", type=float, default=2.0, help="how much of the road to take, in km from the place (2 if left out)")
     b = sub.add_parser("place", help="the stretch of road nearest to a place")
     b.add_argument("where", help='a full postcode, "latitude, longitude", or "easting northing"')
-    c = sub.add_parser("council", help="stretches in one council with more than expected")
+    c = sub.add_parser("council", help="stretches in one council called more than expected")
     c.add_argument("name", help="the council that looks after the roads, such as Kent")
     c.add_argument("--most", type=int, default=10, help="how many to list (10 if left out)")
     c.add_argument("--kind", default="all", help="all, main or minor roads (all if left out)")

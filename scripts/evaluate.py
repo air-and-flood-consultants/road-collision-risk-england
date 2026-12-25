@@ -67,9 +67,16 @@ def other_years(which):
 
 
 def inside(t):
-    """How often the range meant for 80% of later counts held them."""
+    """How often the range for the next count, built for 80% of later counts, held them. The tool does not show this range: see ``shown``."""
     shape, p = later_range(t.past, t.tool_mu, t.tool_k, 2 / 3)
     return float(held(t.later, shape, p).mean())
+
+
+def shown(t):
+    """The tool shows the range of the long-run number. It is narrower than the range for the next count: how often did it hold the later count?"""
+    _, lo, hi, _ = blend(t.past, t.tool_mu, t.tool_k)
+    lo, hi = lo * 2 / 3, hi * 2 / 3
+    return {"stretches": len(t), "held": float(((t.later >= lo) & (t.later <= hi)).mean()), "held_with_both_ends_rounded_outwards": float(((t.later >= np.floor(lo)) & (t.later <= np.ceil(hi))).mean())}
 
 
 def verdicts(t, mu="tool_mu", k="tool_k", both=False):
@@ -119,7 +126,8 @@ def main():
     r["range_held"] = inside(t)
     r["range_held_where_something_was_recorded"] = inside(t[t.past > 0])
     r["range_held_where_one_or_more_expected"] = inside(t[t.tool_mu >= 1])
-    r["range_held_by_kind"] = {g: inside(t[t.group == i]) for i, g in enumerate(GROUPS)}
+    r["shown_range_where_five_or_more_recorded"] = shown(t[t.past >= 5])
+    r["range_held_by_kind"] ={g: inside(t[t.group == i]) for i, g in enumerate(GROUPS)}
     each = t.groupby("authority_name").apply(inside, include_groups=False)
     r["range_held_by_authority"] = {"lowest": [each.idxmin(), float(each.min())], "low_tenth": float(each.quantile(0.1)), "high_tenth": float(each.quantile(0.9)), "highest": [each.idxmax(), float(each.max())]}
     r["verdicts"] = verdicts(t)

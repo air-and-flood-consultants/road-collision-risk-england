@@ -24,6 +24,9 @@ TRAFFIC = "The expected number allows for about {:,} vehicles a day, from the ne
 NOT_SAFE = "It does not say that a road is safe or dangerous, or why the collisions happened. It cannot see changes to the road made since 2021."
 MIDDLE = "The place is the middle of a postcode, to the nearest 100 m. Check that this is the road you mean."
 SHORT = "This stretch is under 100 m long, so one collision placed a few metres off changes its record. Look at the whole road or the junction."
+RANGE = "The range is for the long-run number, which nobody can observe. The next count also has the luck of its years in it, so it will fall outside this range more often than 1 time in 5. The test checked a wider range, for the next count, which is not shown here."
+RING = (7, 8, 9)
+"""Roundabouts and slip roads, as places in GROUPS."""
 STAFFS = "Staffordshire's police force did not send in all its collisions up to 2023, as the Department for Transport says. The record here is too low, so no verdict is given."
 
 
@@ -90,13 +93,15 @@ def _part(i: int) -> str:
     return "main roads (motorway, A)" if g <= 2 else "B roads" if g == 3 else ("minor roads in towns" if s.town[i] else "minor roads in the country") if g <= 6 else "slip roads" if g == 9 else "roundabouts"
 
 
-GAPS = {"Greater Manchester": tuple(f"E080000{x:02d}" for x in range(1, 11)),"Avon and Somerset": ("E06000022", "E06000023", "E06000024", "E06000025", "E06000066")}
-"""Police forces with smaller gaps on DfT's list of known data issues, and the councils they cover."""
+GAPS = {
+    "The Department for Transport says that some collisions of the Greater Manchester police came too late to be counted around 2021 and 2022, and that the overall totals are not significantly different from those published.": tuple(f"E080000{x:02d}" for x in range(1, 11)),
+    "The Department for Transport says that some records of the Avon and Somerset police for 2022 may be missing or incomplete. It does not say how many.": ("E06000022", "E06000023", "E06000024", "E06000025", "E06000066"),
+}
+"""What DfT's list of known data issues says about two more police forces, with its condition, and the councils they cover."""
 
 
 def _council_words(c) -> str:
-    gap = next((k for k, v in GAPS.items() if c["code"] in v), None)
-    return _level_words(c) + (f" The Department for Transport says that some collisions may be missing from the records of the {gap} police here. It does not say how many." if gap else "")
+    return " ".join([_level_words(c), *(words for words, codes in GAPS.items() if c["code"] in codes)])
 
 
 def _level_words(c) -> str:
@@ -145,22 +150,22 @@ def _read_this(i: int, r: dict, postcode: bool) -> list[str]:
 
 def _tested(part: str) -> dict:
     t = tables.how_good()["by_part"][part]
-    return {"roads": part, "unit": "stretches", "range_held": t["range_held"], "more_later_against_expected": t["verdicts"][MORE].get("later_against_expected"), "stretches_called_more": t["verdicts"][MORE]["stretches"]}
+    return {"roads": part, "unit": "stretches", "about_the_range": RANGE, "wider_next_count_range_held": t["range_held"], "more_later_against_expected": t["verdicts"][MORE].get("later_against_expected"), "stretches_called_more": t["verdicts"][MORE]["stretches"]}
 
 
 def _tested_whole() -> dict:
     """The same for roads of two stretches or more, taken as one."""
     t = tables.how_good()["whole_roads"]["as_used"]
-    return {"roads": "whole roads of two stretches or more", "unit": "roads", "range_held": t["range_held"], "more_later_against_expected": t[MORE]["later_against_expected"], "stretches_called_more": t[MORE]["roads"]}
+    return {"roads": "whole roads with a name, of two stretches or more", "unit": "roads", "about_the_range": RANGE, "wider_next_count_range_held": t["range_held"], "more_later_against_expected": t[MORE]["later_against_expected"], "stretches_called_more": t[MORE]["roads"]}
 
 
-def _find(road: str, e: float, n: float, words: str) -> tuple[np.ndarray, np.ndarray]:
-    """Stretches of a named or numbered road near a place, nearest first."""
+def _find(road: str, e: float, n: float, words: str, reach: float = FIND) -> tuple[np.ndarray, np.ndarray]:
+    """Stretches of a named or numbered road near a place, nearest first. Its roundabouts and slip roads only where there is nothing else of it."""
     want = _plain(road)
     if not want:
         raise CannotAnswer("Give the name or number of a road, such as \"Lower Road\" or \"A2\".")
     s = tables.stretches()
-    i, far = tables.near(e, n, FIND)
+    i, far = tables.near(e, n, reach)
     number = np.array([_plain(x) for x in s.names[s.number[i]]], dtype=object)
     name = np.array([_plain(x) for x in s.names[s.name[i]]], dtype=object)
     ok = (number == want) | (name == want) | (np.array([f"{a} {b}" for a, b in zip(number, name)], dtype=object) == want)
@@ -168,7 +173,9 @@ def _find(road: str, e: float, n: float, words: str) -> tuple[np.ndarray, np.nda
         known = sorted({x for x in (*s.names[s.number[i]], *s.names[s.name[i]]) if x})
         close = difflib.get_close_matches(want, [_plain(x) for x in known], 4, 0.6)
         names = [x for x in known if _plain(x) in close]
-        raise CannotAnswer(f"No road called \"{road}\" within {FIND / 1000:.0f} km of {words}." + (f" Near by there is {', '.join(names)}." if names else "") + " Minor roads in the country often have no name on the map: ask for the place alone.")
+        raise CannotAnswer(f"No road called \"{road}\" within {reach / 1000:g} km of {words}." + (f" Near by there is {', '.join(names)}." if names else "") + " Minor roads in the country often have no name on the map: ask for the place alone.")
+    itself = ok & ~np.isin(s.group[i], RING)
+    ok = itself if itself.any() else ok
     return i[ok], far[ok]
 
 
@@ -193,16 +200,17 @@ def road(name: str, where, km: float = 2.0) -> dict:
         raise CannotAnswer("Give a distance between 0.1 and 10 km.")
     e, n, words, post = _place(where)
     s = tables.stretches()
-    i, far = _find(name, e, n, words)
-    first = int(i[0])
+    i, far = _find(name, e, n, words, max(FIND, km * 1000))
+    first, nearest = int(i[0]), float(far[0])
     # all the pieces of this road that hang together with the nearest one, no further than km from the place
-    i, far = tables.near(e, n, max(km * 1000, float(far[0]) + 1))
+    i, far = tables.near(e, n, max(km * 1000, nearest + 1))
     same = s.number[i] == s.number[first]
     if _plain(name) != _plain(s.names[s.number[first]]):  # asked by its name, not by its number
         same &= s.name[i] == s.name[first]
-    same &= np.isin(s.group[i], [7, 8, 9]) == np.isin(s.group[first], [7, 8, 9])
     i, far = i[same], far[same]
-    left, got = set(i.tolist()) - {first}, [first]
+    only_ring = bool(s.group[first] in RING)
+    ring = set(i[np.isin(s.group[i], RING)].tolist()) if not only_ring else set()
+    left, got = set(i.tolist()) - ring - {first}, [first]
     todo = [first]
     ends = {int(j): np.vstack(tables.shape_of(int(j))) for j in i}
     while todo:
@@ -211,6 +219,7 @@ def road(name: str, where, km: float = 2.0) -> dict:
             q = ends[j]
             if (np.hypot(p[:, None, 0] - q[None, :, 0], p[:, None, 1] - q[None, :, 1])).min() <= SAME_ROAD:
                 left.discard(j), got.append(j), todo.append(j)
+    beside = np.array(sorted(ring), dtype=int)  # its roundabouts and slip roads: the answer says how many, and does not add them
     away = dict(zip(i.tolist(), far.tolist()))
     got = sorted(got, key=lambda j: (away[j], j))
     rows = [_one(j, away[j]) for j in got]
@@ -220,11 +229,17 @@ def road(name: str, where, km: float = 2.0) -> dict:
     one = lambda mu, k: float(together(mu.sum(), (mu**2 / k).sum(), (mu / k).sum(), alike))  # noqa: E731
     mu, level = s.expected[g], tables.councils().level.loc[s.authority[g]].to_numpy()
     total, there = float(mu.sum()), float((mu * level).sum())
-    whole = {"road": label(first) if len({label(j) for j in got}) == 1 else s.names[s.number[first]], "council": " and ".join(dict.fromkeys(x["council"] for x in rows)), "stretches": len(got), "metres": int(s.metres[g].sum()), "recorded": {"collisions": int(s.recorded[g].sum()), "fatal_or_serious": int(s.serious[g].sum()), "by_year": {y: int(v) for y, v in zip(tables.YEARS, s.by_year[:, g].sum(axis=1))}}}
+    whole = {"road": label(first) if len({label(j) for j in got}) == 1 else s.names[s.number[first]], "council": " and ".join(dict.fromkeys(x["council"] for x in rows)), "stretches": len(got), "metres": int(s.metres[g].sum()), "metres_away": round(nearest), "only_slip_roads_or_roundabouts": only_ring, "not_counted": {"slip_roads_and_roundabouts": len(beside), "recorded": int(s.recorded[beside].sum())}, "recorded": {"collisions": int(s.recorded[g].sum()), "fatal_or_serious": int(s.serious[g].sum()), "by_year": {y: int(v) for y, v in zip(tables.YEARS, s.by_year[:, g].sum(axis=1))}}}
     whole |= _figures(whole["recorded"]["collisions"], total, one(mu, s.spread[g]), there / total, one(mu * level, s.spread_council[g]), apart)
     r = {"place": words, "years": PERIOD, "km": km, "whole": whole, "stretches": rows}
     r["tested"], r["read_this"] = _tested_whole() if len(got) > 1 else _tested(_part(first)), _read_this(first, {**rows[0], "metres": whole["metres"]}, post)
-    r["read_this"].insert(1, f"Only the part of the road within {km:g} km of the place is counted, in whole stretches. Pieces with the same name and a gap of up to {SAME_ROAD:.0f} m between them are taken as one road. Junctions with other main roads may be counted on the other road.")
+    if only_ring:
+        beside_words = f"This is not an answer for the road itself. Within {max(FIND / 1000, km):g} km of the place, only slip roads or roundabouts have this name or number, and only those are counted."
+    else:
+        beside_words = "Slip roads and roundabouts are not counted here. " + (f"There {'is 1' if len(beside) == 1 else f'are {len(beside)}'} with this name or number within the same distance, with {int(s.recorded[beside].sum()):,} recorded. Ask for a place on one to see it." if len(beside) else "None with this name or number lies within the same distance.")
+    r["read_this"].insert(1, beside_words)
+    part = f"Only the part of the road within {km:g} km of the place is counted, in whole stretches." if nearest <= km * 1000 else f"No part of the road lies within {km:g} km of the place. The nearest stretch is {nearest / 1000:.1f} km away, and only the part of the road at that distance is counted."
+    r["read_this"].insert(2, f"{part} Pieces with the same name and a gap of up to {SAME_ROAD:.0f} m between them are taken as one road. Junctions with other main roads may be counted on the other road.")
     return r
 
 
@@ -242,7 +257,7 @@ def council_code(name: str) -> int:
 
 
 def council(name: str, most: int = 10, kind: str = "all") -> dict:
-    """Stretches in one council with more than expected on roads like them in the same council, those with the largest difference first."""
+    """Stretches in one council that the tool calls "more than expected" against roads like them in the same council, those with the largest difference first."""
     code = council_code(name)
     c, s = tables.councils().loc[code], tables.stretches()
     if c["name"] in STAFFORDSHIRE:

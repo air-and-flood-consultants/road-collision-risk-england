@@ -147,6 +147,7 @@ def main():
     m = json.loads((ROOT / "results/metrics.json").read_text())
     v = np.where(s.authority_code.isin(STAFFORDSHIRE), "no verdict", verdict(blend(s["all"], s.mu, s.k)[3]))
     m["tool"] = {"stretches": len(s), "km": float(s.metres.sum() / 1000), "recorded": int(s["all"].sum()), "no_record": float((s["all"] == 0).mean()), "no_record_stretches": int((s["all"] == 0).sum()), "verdicts": {k: {"stretches": int((v == k).sum()), "share": float((v == k).mean()), "recorded": int(s["all"][v == k].sum()), "km": float(s.metres[v == k].sum() / 1000)} for k in np.unique(v)}}
+    m["tool"]["recorded_above_expected"] = int(((s["all"] > s.mu) & (v != "no verdict")).sum())
     m["tool"]["traffic_known"] = {GROUPS[g]: float((s.traffic[s.group == g] > 0).mean()) for g in range(7)}
     m["tool"]["short"] = {"stretches": int((s.metres < 100).sum()), "share": float((s.metres < 100).mean()), "more": int(((s.metres.round() < 100) & (v == "more than expected")).sum())}
     m["tool"]["places"] = {n: {"stretches": int(q.sum()), "more": int((v[q] == "more than expected").sum())} for n, q in {"London": s.authority_code.str.startswith("E09").to_numpy(), "Birmingham": (s.authority_name == "Birmingham").to_numpy(), "York": (s.authority_name == "York").to_numpy()}.items()}

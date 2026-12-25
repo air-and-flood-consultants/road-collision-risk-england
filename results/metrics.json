@@ -1428,6 +1428,11 @@
   "range_held": 0.7999790583611595,
   "range_held_where_something_was_recorded": 0.795879691304013,
   "range_held_where_one_or_more_expected": 0.801155213531641,
+  "shown_range_where_five_or_more_recorded": {
+   "stretches": 6537,
+   "held": 0.48447299984702463,
+   "held_with_both_ends_rounded_outwards": 0.7226556524399572
+  },
   "range_held_by_kind": {
    "motorway": 0.8001835602888242,
    "trunk A road": 0.7966272427574389,
@@ -1914,6 +1919,7 @@
     "km": 273743.0201334814
    }
   },
+  "recorded_above_expected": 122125,
   "traffic_known": {
    "motorway": 0.9452395768512757,
    "trunk A road": 0.9500526870389884,
@@ -1965,6 +1971,8 @@
     "stretches": 210,
     "expected": 5.259310844446898,
     "needed": 10,
+    "needed_low": 7,
+    "needed_high": 13,
     "none": 0.06190476190476191
    },
    {
@@ -1973,6 +1981,8 @@
     "stretches": 2758,
     "expected": 3.6692966676192444,
     "needed": 8,
+    "needed_low": 6,
+    "needed_high": 11,
     "none": 0.12073966642494562
    },
    {
@@ -1981,6 +1991,8 @@
     "stretches": 247,
     "expected": 4.758821245137854,
     "needed": 9,
+    "needed_low": 7,
+    "needed_high": 13,
     "none": 0.06882591093117409
    },
    {
@@ -1989,6 +2001,8 @@
     "stretches": 3426,
     "expected": 2.944679551065524,
     "needed": 7,
+    "needed_low": 6,
+    "needed_high": 9,
     "none": 0.1538237011091652
    },
    {
@@ -1997,6 +2011,8 @@
     "stretches": 5355,
     "expected": 10.381236562731843,
     "needed": 16,
+    "needed_low": 9,
+    "needed_high": 31,
     "none": 0.032679738562091505
    },
    {
@@ -2005,6 +2021,8 @@
     "stretches": 15129,
     "expected": 1.552707218511336,
     "needed": 5,
+    "needed_low": 4,
+    "needed_high": 9,
     "none": 0.22724568709101725
    },
    {
@@ -2013,6 +2031,8 @@
     "stretches": 2635,
     "expected": 5.812437394402589,
     "needed": 11,
+    "needed_low": 7,
+    "needed_high": 16,
     "none": 0.08007590132827325
    },
    {
@@ -2021,6 +2041,8 @@
     "stretches": 11612,
     "expected": 0.9417645335842487,
     "needed": 4,
+    "needed_low": 3,
+    "needed_high": 6,
     "none": 0.4220633827075439
    },
    {
@@ -2029,6 +2051,8 @@
     "stretches": 3953,
     "expected": 3.3201169227365472,
     "needed": 7,
+    "needed_low": 5,
+    "needed_high": 10,
     "none": 0.17859853275992918
    },
    {
@@ -2037,6 +2061,8 @@
     "stretches": 40092,
     "expected": 0.30727873860113125,
     "needed": 3,
+    "needed_low": 2,
+    "needed_high": 3,
     "none": 0.7390501845754764
    },
    {
@@ -2045,6 +2071,8 @@
     "stretches": 7632,
     "expected": 1.5840739849944818,
     "needed": 5,
+    "needed_low": 3,
+    "needed_high": 8,
     "none": 0.3367400419287212
    },
    {
@@ -2053,6 +2081,8 @@
     "stretches": 30642,
     "expected": 0.08892161745938634,
     "needed": 2,
+    "needed_low": 2,
+    "needed_high": 3,
     "none": 0.8684811696364467
    }
   ]
