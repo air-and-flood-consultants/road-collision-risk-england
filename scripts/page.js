@@ -47,7 +47,7 @@ const key=()=>document.querySelectorAll('#map + .legend span').forEach((e,k)=>{c
 function draw(){
  if(!S.n)return;drawn.clearLayers();
  const z=map.getZoom(),b=map.getBounds().pad(.05),all=$('show').value==='all',fine=z>=12;
- $('note').textContent=all&&fine?'Not drawn: stretches with no record and under one expected, where there is too little to judge.':(all?'Zoom in to see the other stretches. From here only':'Only')+' stretches called more than expected are drawn. Staffordshire and Stoke-on-Trent have no verdict, so nothing is drawn there until you pick a road.';
+ $('note').textContent=all&&fine?'Most stretches with no record and under one expected are not drawn, because there is too little to judge them by.':(all?'Zoom in to see the other stretches. From here only':'Only')+' stretches called more than expected are drawn. Staffordshire and Stoke-on-Trent have no verdict, so nothing is drawn there until you pick a road.';
  if(z<10)L.marker([52.86,-2.05],{interactive:false,icon:L.divIcon({className:'none',iconSize:[90,28],html:'Staffordshire:<br>no verdict'})}).addTo(drawn);
  seen.clear();
  for(let r=Math.floor(b.getSouth()*2e4/2000);r<=Math.floor(b.getNorth()*2e4/2000);r++)for(let c=Math.floor(b.getWest()*2e4/3000);c<=Math.floor(b.getEast()*2e4/3000);c++)for(const i of S.cell.get(r*10000+c)||[]){

@@ -92,7 +92,7 @@ The road as a whole, without slip roads and roundabouts:
   It takes 9 recorded in five years to say "more than expected" here, and 10 against roads in the same council.
 ```
 
-Slip roads and roundabouts are not added to a road. The answer says how many there are and what they have on record. If there is nothing else with that name or number near by, it gives those and says that this is not the road itself.
+Slip roads and roundabouts are not added to a road. The answer says how many there are and what they have on record. It also says if more stretches with that name or number lie near by but were not joined to the road, because the gap is over 400 m. If there is nothing else with that name or number near by, it gives those and says that this is not the road itself.
 
 The examples below leave out the `roads/bin/` or `roads\Scripts\` in front.
 

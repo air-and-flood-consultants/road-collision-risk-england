@@ -210,7 +210,8 @@ def road(name: str, where, km: float = 2.0) -> dict:
     i, far = i[same], far[same]
     only_ring = bool(s.group[first] in RING)
     ring = set(i[np.isin(s.group[i], RING)].tolist()) if not only_ring else set()
-    left, got = set(i.tolist()) - ring - {first}, [first]
+    # the road's own slip roads and roundabouts lead from one piece to the next, so that it does not stop at a large junction, and are then left out
+    left, got = set(i.tolist()) - {first}, [first]
     todo = [first]
     ends = {int(j): np.vstack(tables.shape_of(int(j))) for j in i}
     while todo:
@@ -219,7 +220,9 @@ def road(name: str, where, km: float = 2.0) -> dict:
             q = ends[j]
             if (np.hypot(p[:, None, 0] - q[None, :, 0], p[:, None, 1] - q[None, :, 1])).min() <= SAME_ROAD:
                 left.discard(j), got.append(j), todo.append(j)
-    beside = np.array(sorted(ring), dtype=int)  # its roundabouts and slip roads: the answer says how many, and does not add them
+    got = [j for j in got if j not in ring]
+    apart_from_it = np.array(sorted(left - ring), dtype=int)  # the same name or number, but not joined: the answer says how many
+    beside =np.array(sorted(ring), dtype=int)  # its roundabouts and slip roads: the answer says how many, and does not add them
     away = dict(zip(i.tolist(), far.tolist()))
     got = sorted(got, key=lambda j: (away[j], j))
     rows = [_one(j, away[j]) for j in got]
@@ -229,7 +232,7 @@ def road(name: str, where, km: float = 2.0) -> dict:
     one = lambda mu, k: float(together(mu.sum(), (mu**2 / k).sum(), (mu / k).sum(), alike))  # noqa: E731
     mu, level = s.expected[g], tables.councils().level.loc[s.authority[g]].to_numpy()
     total, there = float(mu.sum()), float((mu * level).sum())
-    whole = {"road": label(first) if len({label(j) for j in got}) == 1 else s.names[s.number[first]], "council": " and ".join(dict.fromkeys(x["council"] for x in rows)), "stretches": len(got), "metres": int(s.metres[g].sum()), "metres_away": round(nearest), "only_slip_roads_or_roundabouts": only_ring, "not_counted": {"slip_roads_and_roundabouts": len(beside), "recorded": int(s.recorded[beside].sum())}, "recorded": {"collisions": int(s.recorded[g].sum()), "fatal_or_serious": int(s.serious[g].sum()), "by_year": {y: int(v) for y, v in zip(tables.YEARS, s.by_year[:, g].sum(axis=1))}}}
+    whole = {"road": label(first) if len({label(j) for j in got}) == 1 else s.names[s.number[first]], "council": " and ".join(dict.fromkeys(x["council"] for x in rows)), "stretches": len(got), "metres": int(s.metres[g].sum()), "metres_away": round(nearest), "only_slip_roads_or_roundabouts": only_ring, "not_counted": {"slip_roads_and_roundabouts": len(beside), "recorded": int(s.recorded[beside].sum())}, "not_joined": {"stretches": len(apart_from_it), "recorded": int(s.recorded[apart_from_it].sum())}, "recorded": {"collisions": int(s.recorded[g].sum()), "fatal_or_serious": int(s.serious[g].sum()), "by_year": {y: int(v) for y, v in zip(tables.YEARS, s.by_year[:, g].sum(axis=1))}}}
     whole |= _figures(whole["recorded"]["collisions"], total, one(mu, s.spread[g]), there / total, one(mu * level, s.spread_council[g]), apart)
     r = {"place": words, "years": PERIOD, "km": km, "whole": whole, "stretches": rows}
     r["tested"], r["read_this"] = _tested_whole() if len(got) > 1 else _tested(_part(first)), _read_this(first, {**rows[0], "metres": whole["metres"]}, post)
@@ -239,7 +242,9 @@ def road(name: str, where, km: float = 2.0) -> dict:
         beside_words = "Slip roads and roundabouts are not counted here. " + (f"There {'is 1' if len(beside) == 1 else f'are {len(beside)}'} with this name or number within the same distance, with {int(s.recorded[beside].sum()):,} recorded. Ask for a place on one to see it." if len(beside) else "None with this name or number lies within the same distance.")
     r["read_this"].insert(1, beside_words)
     part = f"Only the part of the road within {km:g} km of the place is counted, in whole stretches." if nearest <= km * 1000 else f"No part of the road lies within {km:g} km of the place. The nearest stretch is {nearest / 1000:.1f} km away, and only the part of the road at that distance is counted."
-    r["read_this"].insert(2, f"{part} Pieces with the same name and a gap of up to {SAME_ROAD:.0f} m between them are taken as one road. Junctions with other main roads may be counted on the other road.")
+    k = len(apart_from_it)
+    rest = f" {k} more {'stretch' if k == 1 else 'stretches'} with this name or number, with {int(s.recorded[apart_from_it].sum()):,} recorded, {'lies' if k == 1 else 'lie'} within that distance but further off than that, and {'is' if k == 1 else 'are'} not counted. {'It' if k == 1 else 'They'} may be the same road after a gap, or another one." if k else ""
+    r["read_this"].insert(2, f"{part} Pieces with the same name or number are taken as one road if the gap between them is up to {SAME_ROAD:.0f} m, or if the road's own slip roads and roundabouts lead from one to the next with no larger gap.{rest} Junctions with other main roads may be counted on the other road.")
     return r
 
 

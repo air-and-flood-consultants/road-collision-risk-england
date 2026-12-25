@@ -94,6 +94,16 @@ def test_the_80_percent_never_stands_beside_the_range_that_is_shown(name):
     assert all("long-run" in p or "next-count" in p or "next count" in p for p in about)
 
 
+@pytest.mark.parametrize("name", ["CITATION.cff", "pyproject.toml", "README.md", "docs/METHOD.md", "docs/index.html", "src/road_collision_risk/cli.py", "src/road_collision_risk/mcp_server.py"])
+def test_the_range_is_never_called_tested(name):
+    """The citation title once said "with a tested range". The range that is shown is not the one that was tested."""
+    words = " ".join(re.sub(r"<script.*?</script>", " ", text(name), flags=re.S).lower().split())
+    assert not re.search(r"\b(tested|checked|proven|validated|80%) (long-run )?range\b", words)
+    if name == "CITATION.cff":
+        title = re.search(r'title: "(.+?)"', words)[1]
+        assert "range for the long-run number" in title and "test" not in title
+
+
 def test_more_than_expected_is_a_verdict_and_not_a_count():
     """A stretch with a record a little above the expected number is not "more than expected", so the words must not say that it had more."""
     s, c = tables.stretches(), tables.councils()

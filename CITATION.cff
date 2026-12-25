@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this tool, please cite it."
-title: "road-collision-risk-england: recorded injury collisions on a stretch of road beside the number expected on roads like it, with a tested range"
+title: "road-collision-risk-england: recorded injury collisions on a stretch of road beside the number expected on roads like it, with a range for the long-run number"
 authors:
   - name: "Air & Flood Consultants"
 version: 0.1.0

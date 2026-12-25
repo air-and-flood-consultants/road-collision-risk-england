@@ -53,6 +53,32 @@ def test_a_road_is_the_road_and_not_its_slip_roads(name, where, km, metres, reco
     assert "slip" not in tool.stretch(where, name)["kind"] and "roundabout" not in tool.stretch(where, name)["kind"]
 
 
+@pytest.mark.parametrize("name,where,least_metres,recorded", [("A1", "428225 556595", 1900, 9), ("A3", "464380 101085", 6200, 92), ("B186", "559310 179335", 4300, 41)])
+def test_a_road_does_not_stop_at_a_large_junction(name, where, least_metres, recorded):
+    """Its own slip roads and roundabouts lead from one piece to the next, and are not added. The A1 here once came out as 115 m."""
+    r = tool.road(name, where)
+    w = r["whole"]
+    assert w["metres"] >= least_metres and w["recorded"]["collisions"] == recorded
+    assert not any(k in x["kind"] for x in r["stretches"] for k in ("slip road", "roundabout"))
+
+
+def test_pieces_that_are_not_joined_are_named():
+    """Every stretch with the number within reach is in the sum, or beside it as a junction, or said to be apart."""
+    s, seen = tables.stretches(), 0
+    numbered = np.flatnonzero((s.names[s.number] != "") & ~np.isin(s.group, tool.RING))
+    for a in np.random.default_rng(3).choice(numbered, 40, replace=False):
+        e, n = tables.shape_of(int(a))[0][0]
+        name = s.names[s.number[a]]
+        r = tool.road(name, f"{e} {n}")
+        w, near = r["whole"], tables.near(float(e), float(n), 2000)[0]
+        same = near[s.number[near] == s.number[a]]
+        assert w["stretches"] + w["not_joined"]["stretches"] + w["not_counted"]["slip_roads_and_roundabouts"] == len(same)
+        assert w["recorded"]["collisions"] + w["not_joined"]["recorded"] + w["not_counted"]["recorded"] == s.recorded[same].sum()
+        assert any("not counted. " in x and " more stretch" in x for x in r["read_this"]) == (w["not_joined"]["stretches"] > 0)
+        seen += w["not_joined"]["stretches"] > 0
+    assert seen  # some of the 40 have a piece apart, or this test shows nothing
+
+
 def test_roundabouts_alone_only_where_there_is_nothing_else(capsys):
     s = tables.stretches()
     named = [int(i) for i in np.flatnonzero(np.isin(s.group, tool.RING) & (s.names[s.number] == "") & (s.names[s.name] != ""))]
