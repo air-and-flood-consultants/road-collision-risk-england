@@ -1,0 +1,153 @@
+"""Every number in the README, the METHOD and the page equals results/metrics.json."""
+
+import json
+import re
+import shlex
+from pathlib import Path
+
+import pytest
+
+from road_collision_risk import cli, tables, tool
+from road_collision_risk.cli import num
+from road_collision_risk.model import FEWER, MORE, THIN
+
+ROOT = Path(__file__).resolve().parents[1]
+M = json.loads((ROOT / "results/metrics.json").read_text())
+D, C, T, U, W, F = M["data"], M["choice"], M["test"], M["tool"], M["whole_roads"], M["formula"]
+V, SCORE, TOP = T["verdicts"], T["scores"], "top_5pct_of_length_holds"
+PARTS = {"main roads (motorway, A)": "Motorways and A roads", "B roads": "B roads", "minor roads in towns": "Minor roads in built-up areas", "minor roads in the country": "Minor roads in the country", "roundabouts": "Roundabouts", "slip roads": "Slip roads"}
+
+
+def pct(x, d=0):
+    return f"{100 * x:.{d}f}%"
+
+
+def table(head, body):
+    return "\n".join(["| " + " | ".join(head) + " |", "|" + "---|" * len(head), *("| " + " | ".join(r) + " |" for r in body)])
+
+
+def ranks():
+    names = {"past_record": "The police record alone", "plain_blend": "Plain blend: average for the kind of road", "formula_blend": "**This tool: blend with the formula**", "trees_blend": "Machine learning, blended"}
+    err = lambda k: f"{SCORE[k]['deviance_a_thousand']:.0f}" if SCORE[k]["deviance_a_thousand"] else "cannot be scored"  # noqa: E731
+    return table(["Method", "Error (lower is better)", "Later collisions on its top 5% of road length"], [[n, err(k), pct(SCORE[k][TOP], 1)] for k, n in names.items()])
+
+
+def kinds():
+    g = lambda x: x["compared"]["formula_against_plain"]  # noqa: E731
+    return table(["Kind of road", "Stretches tested", "Called more", "Later, against expected", "Too thin to judge", "Range held", "Gain over the plain blend"],
+                 [[n, f"{T['parts'][k]['stretches']:,}", f"{T['parts'][k]['verdicts'][MORE]['stretches']:,}", f"{T['parts'][k]['verdicts'][MORE]['later_against_expected']:.1f} times", pct(T["parts"][k]["verdicts"][THIN]["share"]), pct(T["parts"][k]["range_held"]), pct(g(T["parts"][k])["by"], 1)] for k, n in PARTS.items()])
+
+
+def groups():
+    rows = {MORE: "More than expected", THIN: "Too thin to judge", FEWER: "Fewer than expected"}
+    return table(["Verdict from 2021 to 2023", "Stretches", "Recorded then, a year", "Expected, a year", "Recorded in 2024 and 2025, a year"], [[n, f"{V[k]['stretches']:,}", f"{V[k]['past'] / 3:,.0f}", f"{V[k]['expected_past'] / 3:,.0f}", f"{V[k]['later'] / 2:,.0f}"] for k, n in rows.items()])
+
+
+def readings():
+    say = {**T["readings"], **T["other_years"]}
+    first = {k: f"Formula, {k}" for k in T["readings"]} | {k: f"All readings, other years: {k}" for k in T["other_years"]}
+    row = lambda n, g: [n, pct(g["by"], 1), f"{pct(g['range_95pct'][0], 1)} to {pct(g['range_95pct'][1], 1)}"]  # noqa: E731
+    return table(["Compared with the plain blend", "Error lower by", "95% range"], [row("**Formula, all readings (the tool)**", T["compared"]["formula_against_plain"]), *(row(first[k], g) for k, g in say.items())])
+
+
+def moves():
+    roads = list(next(iter(F.values())))
+    return table(["If a road had", *(r[0].upper() + r[1:] for r in roads)], [[k, *(f"{100 * (v[r] - 1):+.0f}%" if r in v else "not known" for r in roads)] for k, v in F.items()])
+
+
+def whole():
+    rows = {"as_used": "As the tool does it", "as_if_independent": "As if stretches had nothing in common", "as_if_one": "As if all stretches shared one luck"}
+    return table(["Whole roads", "Range held", "Range held where one or more expected", "Called more", "Later, against expected"], [[n, pct(W[k]["range_held"]), pct(W[k]["range_held_where_one_or_more_expected"]), f"{W[k][MORE]['roads']:,}", f"{W[k][MORE]['later_against_expected']:.1f} times"] for k, n in rows.items()])
+
+
+TABLES = {"ranks": (ranks, "README.md"), "kinds": (kinds, "README.md"), "groups": (groups, "docs/METHOD.md"), "readings": (readings, "docs/METHOD.md"), "moves": (moves, "docs/METHOD.md"), "whole": (whole, "docs/METHOD.md")}
+
+
+def text(name):
+    return (ROOT / name).read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("k", TABLES)
+def test_the_tables(k):
+    f, name = TABLES[k]
+    assert f() in text(name), "\n" + f()
+
+
+def same(words, name):
+    flat = " ".join(text(name).split())
+    missing = [w for w in words if w not in flat]
+    assert not missing, missing
+
+
+BY = {k: g["by"] for k, g in T["compared"].items()}
+PART = lambda k: T["parts"][k]  # noqa: E731
+
+
+def test_the_numbers_in_the_readme():
+    main, minor, g = PART("main roads (motorway, A)"), PART("minor roads in towns"), T["compared"]["formula_against_plain"]
+    zero, a = T["record_against_later"]["0"], T["authority_against_formula"]
+    later = sum(x["later_a_year"] for x in T["record_against_later"].values())
+    same([
+        f"{U['no_record_stretches']:,} of {U['stretches']:,} stretches ({pct(U['no_record'])})",
+        f"On {pct(U['verdicts'][THIN]['share'])} of all stretches the record is too thin to judge",
+        f"{U['verdicts'][MORE]['stretches']:,} stretches ({pct(U['verdicts'][MORE]['share'], 1)}) have more than expected, and {U['verdicts'][FEWER]['stretches']:,} have fewer",
+        f"{U['in_the_council'][MORE]:,} have more than roads like them in the same council",
+        f"{zero['stretches']:,} stretches with nothing on record in 2021 to 2023 had about {zero['later_a_year']:,.0f} injury collisions a year in 2024 and 2025, {pct(zero['later_a_year'] / later)} of all",
+        f"{V[MORE]['later_against_expected']:.1f} times the expected number",
+        f"{pct(V[MORE]['later_against_the_pace_of_the_record'])} of the pace of their own record",
+        f"{pct(g['by'], 1)} lower than the plain blend (95% range {pct(g['range_95pct'][0], 1)} to {pct(g['range_95pct'][1], 1)}), and lower in {g['authorities_better']} of {g['authorities']} councils",
+        f"{pct(main['compared']['formula_against_plain']['by'], 1)} on motorways and A roads and {pct(minor['compared']['formula_against_plain']['by'], 1)} on minor roads in built-up areas",
+        f"the police record alone does as well: {pct(main['scores']['past_record'][TOP], 1)} against {pct(main['scores']['formula_blend'][TOP], 1)}",
+        f"{pct(BY['trees_against_formula'], 1)} lower error than the formula",
+        f"held {pct(T['range_held'])} of the later counts",
+        f"from {a['lowest'][1]:.1f} times the formula in {a['lowest'][0]} to {a['highest'][1]:.1f} times in {a['highest'][0]}",
+        f"{T['authorities']} councils",
+    ], "README.md")
+    manchester = tables.councils().query("'E08000001' <= code <= 'E08000010'").against_expected
+    assert len(manchester) == 10
+    same([f"All ten councils of Greater Manchester have {pct(manchester.min())} to {pct(manchester.max())} of what"], "README.md")
+
+
+def test_the_numbers_in_the_method():
+    c, t, s, x = C["compared"], T["compared"], U["staffordshire"], U["traffic_known"]
+    fatal = T["fatal_and_serious"]
+    same([
+        *(f"| {n} | {D[k]:,} |" for n, k in {"Injury collisions recorded by the police in Great Britain, 2021 to 2025": "great_britain", "In England": "england", "In England, with a position": "england_with_a_position", "Put on a stretch of road": "matched", "Not matched, no road near enough": "not_matched", "Stretches of road": "stretches"}.items()),
+        f"{s['2021']:,}, {s['2022']:,} and {s['2023']:,} collisions in 2021 to 2023 and {s['2024']:,} and {s['2025']:,} in 2024 and 2025",
+        f"({D['by_number']:,} collisions)", f"({D['by_class']:,})", f"({D['another_class']:,})",
+        f"{pct(x['A road'])} of A road stretches, {pct(x['B road'])} of B road stretches and no C or unclassified road",
+        f"{W['roads_to_choose_on']:,} roads in the choosing councils: {W['alike']:g}", f"on {W['roads']:,} other roads",
+        f"{C['authorities']} to choose the method on, and {T['authorities']} for the test",
+        f"the formula was {pct(c['formula_against_plain']['by'], 1)} better than the plain blend, and better in {c['formula_against_plain']['authorities_better']} of {C['authorities']}",
+        f"were {pct(c['trees_against_formula']['by'], 1)} better than the formula", f"lowered the error by only {pct(c['local_against_not']['by'], 1)}",
+        f"the formula was {pct(t['formula_against_plain']['by'], 1)} better than the plain blend (95% range", f"trees were {pct(t['trees_against_formula']['by'], 1)} better than the formula",
+        f"the blend was {pct(t['blend_against_formula_alone']['by'], 1)} better than the formula without the record",
+        f"held {pct(T['range_held'], 1)}", f"from {pct(T['range_held_by_authority']['lowest'][1])} in {T['range_held_by_authority']['lowest'][0]} to {pct(T['range_held_by_authority']['highest'][1])} in {T['range_held_by_authority']['highest'][0]}",
+        f"fatal and serious collisions the gain is {pct(fatal['formula_against_plain']['by'], 1)}",
+        f"{pct(fatal['scores']['formula_blend'][TOP], 1)} of the later ones, against {pct(fatal['scores']['past_record'][TOP], 1)}",
+        f"{T['verdicts_in_the_authority'][MORE]['later_against_expected']:.1f} times what roads like them in the same council",
+    ], "docs/METHOD.md")
+    assert x["C road"] == x["unclassified road"] == x["local road"] == 0
+
+
+def test_the_numbers_on_the_page():
+    same([f"<b>{pct(U['no_record'])}</b>", f"of {U['stretches']:,} stretches of road in England", f"<b>{U['verdicts'][MORE]['stretches']:,}</b>", f"<b>{V[MORE]['later_against_expected']:.1f} times</b>", f"<b>{pct(SCORE['formula_blend'][TOP], 1)}</b>", f"<b>{pct(SCORE['past_record'][TOP], 1)}</b>"], "docs/index.html")
+
+
+def test_plain_words():
+    for name in ("README.md", "docs/METHOD.md", "DATA-LICENCES.md", "docs/index.html", "src/road_collision_risk/tool.py", "src/road_collision_risk/cli.py"):
+        assert "\u2014" not in text(name) and "\u2013" not in text(name), name
+        assert "@@" not in text(name), name
+
+
+def test_the_examples_in_the_readme_run_as_written(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    lines = re.findall(r"^(?:roads/bin/)?road-collision-risk (.+)$", text("README.md"), re.M)
+    assert len(lines) == 3  # one for each question: a road, a place, a council
+    for line in lines:
+        assert cli.main(shlex.split(line)) == 0, line
+    capsys.readouterr()
+    assert cli.main(["road", "Lower Road", "51.3405, 0.8060", "--km", "3"]) == 0
+    said = capsys.readouterr().out
+    for line in re.search(r"```text\n(.+?)```", text("README.md"), re.S)[1].strip().splitlines():
+        assert line in said, line

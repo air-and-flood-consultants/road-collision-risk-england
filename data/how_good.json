@@ -1,0 +1,349 @@
+{
+ "by_part": {
+  "main roads (motorway, A)": {
+   "range_held": 0.7896589671183843,
+   "stretches": 24674,
+   "verdicts": {
+    "more than expected": {
+     "stretches": 1879,
+     "share": 0.07615303558401557,
+     "km": 1585.754565309359,
+     "past": 28241,
+     "expected_past": 10908.145809947768,
+     "later": 14689,
+     "expected_later": 7272.097206631846,
+     "blend_later": 15703.882480441904,
+     "later_against_expected": 2.0199124932769394,
+     "later_against_the_pace_of_the_record": 0.7801954605006906
+    },
+    "too thin to judge": {
+     "stretches": 19583,
+     "share": 0.793669449623085,
+     "km": 15421.8813580564,
+     "past": 37140,
+     "expected_past": 39999.73696295345,
+     "later": 24223,
+     "expected_later": 26666.491308635632,
+     "blend_later": 25463.350413002478,
+     "later_against_expected": 0.9083684733640104,
+     "later_against_the_pace_of_the_record": 0.9783117932148627
+    },
+    "fewer than expected": {
+     "stretches": 3212,
+     "share": 0.1301775147928994,
+     "km": 2826.6228414584602,
+     "past": 5345,
+     "expected_past": 19017.521315847207,
+     "later": 5625,
+     "expected_later": 12678.347543898137,
+     "blend_later": 5861.512249270139,
+     "later_against_expected": 0.4436698063784513,
+     "later_against_the_pace_of_the_record": 1.578578110383536
+    }
+   }
+  },
+  "B roads": {
+   "range_held": 0.7915100799784687,
+   "stretches": 14931,
+   "verdicts": {
+    "more than expected": {
+     "stretches": 711,
+     "share": 0.047619047619047616,
+     "km": 605.0612703725787,
+     "past": 5848,
+     "expected_past": 1838.6016374604017,
+     "later": 2696,
+     "expected_later": 1225.734424973601,
+     "blend_later": 2760.7357091059243,
+     "later_against_expected": 2.1994976603990413,
+     "later_against_the_pace_of_the_record": 0.6915184678522572
+    },
+    "too thin to judge": {
+     "stretches": 13326,
+     "share": 0.8925055254169179,
+     "km": 10429.732624988208,
+     "past": 12891,
+     "expected_past": 14612.067799543322,
+     "later": 8906,
+     "expected_later": 9741.378533028881,
+     "blend_later": 9210.679365543758,
+     "later_against_expected": 0.9142443207399787,
+     "later_against_the_pace_of_the_record": 1.0363043984175007
+    },
+    "fewer than expected": {
+     "stretches": 894,
+     "share": 0.059875426964034556,
+     "km": 820.1562650455833,
+     "past": 491,
+     "expected_past": 3053.5322753422615,
+     "later": 978,
+     "expected_later": 2035.6881835615077,
+     "blend_later": 929.94159319447,
+     "later_against_expected": 0.48042721272221306,
+     "later_against_the_pace_of_the_record": 2.9877800407331976
+    }
+   }
+  },
+  "minor roads in towns": {
+   "range_held": 0.8015845732791633,
+   "stretches": 383225,
+   "verdicts": {
+    "more than expected": {
+     "stretches": 2719,
+     "share": 0.0070950486006915,
+     "km": 1333.3464184182321,
+     "past": 12537,
+     "expected_past": 2468.319543611593,
+     "later": 4458,
+     "expected_later": 1645.5463624077283,
+     "blend_later": 4564.894647582713,
+     "later_against_expected": 2.7091305974978117,
+     "later_against_the_pace_of_the_record": 0.533381191672649
+    },
+    "too thin to judge": {
+     "stretches": 378618,
+     "share": 0.9879783417052646,
+     "km": 65511.32675537999,
+     "past": 36526,
+     "expected_past": 44003.8331686216,
+     "later": 26057,
+     "expected_later": 29335.888779081062,
+     "blend_later": 28016.2858704893,
+     "later_against_expected": 0.8882294378815895,
+     "later_against_the_pace_of_the_record": 1.0700733723922684
+    },
+    "fewer than expected": {
+     "stretches": 1888,
+     "share": 0.004926609694043969,
+     "km": 1524.8109008551016,
+     "past": 435,
+     "expected_past": 4666.120964489919,
+     "later": 1405,
+     "expected_later": 3110.747309659946,
+     "blend_later": 1157.9294342636895,
+     "later_against_expected": 0.45165995824764976,
+     "later_against_the_pace_of_the_record": 4.844827586206897
+    }
+   }
+  },
+  "minor roads in the country": {
+   "range_held": 0.797524140933245,
+   "stretches": 130345,
+   "verdicts": {
+    "more than expected": {
+     "stretches": 1146,
+     "share": 0.008792051862365261,
+     "km": 1007.9305018424243,
+     "past": 3162,
+     "expected_past": 319.25569501847355,
+     "later": 857,
+     "expected_later": 212.83713001231567,
+     "blend_later": 778.5788646054049,
+     "later_against_expected": 4.026553073471768,
+     "later_against_the_pace_of_the_record": 0.40654648956356737
+    },
+    "too thin to judge": {
+     "stretches": 128776,
+     "share": 0.9879627143350339,
+     "km": 67781.06506359788,
+     "past": 9144,
+     "expected_past": 12021.806359435494,
+     "later": 7415,
+     "expected_later": 8014.537572956996,
+     "blend_later": 7359.671506824985,
+     "later_against_expected": 0.9251937410612457,
+     "later_against_the_pace_of_the_record": 1.2163713910761156
+    },
+    "fewer than expected": {
+     "stretches": 423,
+     "share": 0.0032452338026007902,
+     "km": 437.76569359048085,
+     "past": 15,
+     "expected_past": 537.03831486708,
+     "later": 147,
+     "expected_later": 358.02554324472,
+     "blend_later": 106.51855382680654,
+     "later_against_expected": 0.410585229946908,
+     "later_against_the_pace_of_the_record": 14.7
+    }
+   }
+  },
+  "roundabouts": {
+   "range_held": 0.8033185999685923,
+   "stretches": 5554,
+   "verdicts": {
+    "more than expected": {
+     "stretches": 231,
+     "share": 0.04159164566078502,
+     "km": 46.408773432016375,
+     "past": 1574,
+     "expected_past": 411.1411019895768,
+     "later": 699,
+     "expected_later": 274.0940679930512,
+     "blend_later": 692.1229587562598,
+     "later_against_expected": 2.550219364899648,
+     "later_against_the_pace_of_the_record": 0.6661372299872935
+    },
+    "too thin to judge": {
+     "stretches": 5042,
+     "share": 0.9078141879726324,
+     "km": 732.7467643538564,
+     "past": 3402,
+     "expected_past": 4129.236190879587,
+     "later": 2341,
+     "expected_later": 2752.8241272530586,
+     "blend_later": 2568.5235008392747,
+     "later_against_expected": 0.8503994050415409,
+     "later_against_the_pace_of_the_record": 1.0321869488536155
+    },
+    "fewer than expected": {
+     "stretches": 281,
+     "share": 0.05059416636658264,
+     "km": 77.28622948920727,
+     "past": 60,
+     "expected_past": 739.8700941016205,
+     "later": 237,
+     "expected_later": 493.2467294010804,
+     "blend_later": 198.39515245354664,
+     "later_against_expected": 0.4804897546665433,
+     "later_against_the_pace_of_the_record": 5.925
+    }
+   }
+  },
+  "slip roads": {
+   "range_held": 0.8078238257888949,
+   "stretches": 8573,
+   "verdicts": {
+    "more than expected": {
+     "stretches": 191,
+     "share": 0.02227924880438586,
+     "km": 50.324800458684564,
+     "past": 799,
+     "expected_past": 115.05602464585517,
+     "later": 241,
+     "expected_later": 76.70401643057014,
+     "blend_later": 254.77589561262317,
+     "later_against_expected": 3.14194759564051,
+     "later_against_the_pace_of_the_record": 0.4524405506883605
+    },
+    "too thin to judge": {
+     "stretches": 8305,
+     "share": 0.9687390645048408,
+     "km": 1294.766502537666,
+     "past": 2101,
+     "expected_past": 2743.197363353524,
+     "later": 1520,
+     "expected_later": 1828.7982422356827,
+     "blend_later": 1678.2884086900033,
+     "later_against_expected": 0.8311469055995041,
+     "later_against_the_pace_of_the_record": 1.0851975249881007
+    },
+    "fewer than expected": {
+     "stretches": 77,
+     "share": 0.008981686690773358,
+     "km": 34.16678178977966,
+     "past": 2,
+     "expected_past": 117.50021282245972,
+     "later": 29,
+     "expected_later": 78.33347521497315,
+     "blend_later": 29.0405336144321,
+     "later_against_expected": 0.3702120954089467,
+     "later_against_the_pace_of_the_record": 21.75
+    }
+   }
+  }
+ },
+ "whole_roads": {
+  "alike": 0.5,
+  "roads_to_choose_on": 43640,
+  "roads": 55911,
+  "middle_km": 0.4549086074829102,
+  "as_used": {
+   "range_held": 0.7981219532266253,
+   "deviance_a_thousand": 599.4393918969964,
+   "range_held_where_one_or_more_expected": 0.7901449922522596,
+   "more than expected": {
+    "roads": 1808,
+    "past": 25883,
+    "expected_past": 10517.946820823356,
+    "later": 13919,
+    "expected_later": 7011.964547215571,
+    "later_against_expected": 1.9850357066518813
+   },
+   "too thin to judge": {
+    "roads": 52239,
+    "past": 30275,
+    "expected_past": 32164.39425707447,
+    "later": 20689,
+    "expected_later": 21442.929504716314,
+    "later_against_expected": 0.964840181722815
+   },
+   "fewer than expected": {
+    "roads": 1864,
+    "past": 6640,
+    "expected_past": 16795.23474477909,
+    "later": 5751,
+    "expected_later": 11196.82316318606,
+    "later_against_expected": 0.513627831411026
+   }
+  },
+  "as_if_independent": {
+   "range_held": 0.797856155048057,
+   "deviance_a_thousand": 604.2745286628622,
+   "range_held_where_one_or_more_expected": 0.7844134609153967,
+   "more than expected": {
+    "roads": 1583,
+    "past": 24707,
+    "expected_past": 10012.348565392016,
+    "later": 13340,
+    "expected_later": 6674.899043594677,
+    "later_against_expected": 1.9985320995680442
+   },
+   "too thin to judge": {
+    "roads": 52845,
+    "past": 32000,
+    "expected_past": 34136.96858419354,
+    "later": 21876,
+    "expected_later": 22757.97905612903,
+    "later_against_expected": 0.9612452821951473
+   },
+   "fewer than expected": {
+    "roads": 1483,
+    "past": 6091,
+    "expected_past": 15328.258673091354,
+    "later": 5143,
+    "expected_later": 10218.839115394236,
+    "later_against_expected": 0.503286130833814
+   }
+  },
+  "as_if_one": {
+   "range_held": 0.7968126777020295,
+   "deviance_a_thousand": 601.97933999752,
+   "range_held_where_one_or_more_expected": 0.789306813270635,
+   "more than expected": {
+    "roads": 1961,
+    "past": 26483,
+    "expected_past": 10746.218012653611,
+    "later": 14180,
+    "expected_later": 7164.145341769075,
+    "later_against_expected": 1.9793009945410276
+   },
+   "too thin to judge": {
+    "roads": 51715,
+    "past": 29456,
+    "expected_past": 31113.037733615383,
+    "later": 20067,
+    "expected_later": 20742.025155743588,
+    "later_against_expected": 0.9674561596239956
+   },
+   "fewer than expected": {
+    "roads": 2235,
+    "past": 6859,
+    "expected_past": 17618.320076407916,
+    "later": 6112,
+    "expected_later": 11745.546717605277,
+    "later_against_expected": 0.5203674334578898
+   }
+  }
+ }
+}

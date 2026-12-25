@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "road-collision-risk-england"
+version = "0.1.0"
+description = "Recorded injury collisions on a stretch of road in England, beside the number expected on roads like it, and whether the record is enough to judge"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [{ name = "Air & Flood Consultants" }]
+dependencies = ["numpy>=1.26", "pandas>=2.1", "pyproj>=3.6", "scipy>=1.11"]
+
+[project.optional-dependencies]
+mcp = ["mcp>=2,<3"]
+build = ["requests>=2.31", "xgboost>=2.0", "pyarrow", "rasterio", "shapely>=2.0"]
+test = ["pytest"]
+
+[project.scripts]
+road-collision-risk = "road_collision_risk.cli:main"
+road-collision-risk-mcp = "road_collision_risk.mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/road_collision_risk"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"data" = "road_collision_risk/data"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

@@ -39,6 +39,10 @@ def load(raw: Path, traffic_years) -> pd.DataFrame:
     return s
 
 
+KEEP = ["authority_code", "authority_name", "number", "name", "kind", "group", "town", "e", "n", "km", "past", "later", "past_serious", "later_serious"]
+"""What the scoring needs. The files in <folder>/work stay small that way."""
+
+
 def readings(s: pd.DataFrame) -> np.ndarray:
     """The same readings for the formula and for the trees."""
     has = s.traffic.notna()
@@ -56,9 +60,13 @@ NAMES = ["log_km", "town", "log_postcodes_300m", "log_postcodes_2km", "junctions
 def plain(train: pd.DataFrame, y: str, to: pd.DataFrame) -> np.ndarray:
     """Average per km for the kind of road in town or country. For a roundabout, the average for one roundabout."""
     each = lambda s: np.where(np.isin(s.group, [7, 8]), 1.0, s.km)  # noqa: E731
-    t = pd.DataFrame({"g": train.group, "t": train.town, "y": train[y], "u": each(train)}).groupby(["g", "t"])[["y", "u"]].sum()
-    rate = ((t.y + 0.5) / t.u).to_dict()
-    return np.array([rate[k] for k in zip(to.group, to.town)]) * each(to)
+    a, b = np.bincount(_cell(train), train[y], 20), np.bincount(_cell(train), each(train), 20)
+    return ((a + 0.5) / np.maximum(b, 1e-9))[_cell(to)] * each(to)
+
+
+def _cell(s: pd.DataFrame) -> np.ndarray:
+    """Kind of road, in town or country, as one number."""
+    return s.group.to_numpy().astype(int) * 2 + s.town.to_numpy()
 
 
 def _fit(X, y, start, ridge=1.0, rounds=30):
@@ -104,12 +112,33 @@ def trees(train: pd.DataFrame, y: str, to: pd.DataFrame, depth=5, rounds=300, et
     return m.predict(xgb.DMatrix(G(to), base_margin=np.log(plain(train, y, to)))).astype(float)
 
 
+def level(s: pd.DataFrame, y: str, mu: np.ndarray, apart: bool = False) -> np.ndarray:
+    """The record of the road's own authority over its expected number, for all its roads together. 50 collisions added to both keep a small
+    authority from swinging. ``apart`` takes main roads and other roads each for themselves."""
+    # as whole numbers: in the one byte they are stored in, 129 x 2 would be 2, and two authorities would become one
+    key = s.authority.to_numpy().astype(int) * 2 + (np.isin(s.group, [0, 1, 2, 8]) if apart else 0)
+    a, b = np.bincount(key, s[y], 512), np.bincount(key, mu, 512)
+    return ((a + 50) / (b + 50))[key]
+
+
+def forecasts(train: pd.DataFrame, to: pd.DataFrame, which: dict, y: str = "past", local: bool = True) -> dict:
+    """For each method the expected number and its spread, as it is and with the local level ("_local")."""
+    out = {}
+    for name, f in which.items():
+        mu = f(train, y, pd.concat([to, train]))
+        a, b = mu[: len(to)], mu[len(to):]
+        out[name] = (a, spreads(train, y, b, to))
+        kinds = {"_local": False, "_local_apart": True} if name == "formula" else {"_local": False}
+        for end, apart in kinds.items() if local else ():
+            out[name + end] = (a * level(to, y, a, apart), spreads(train, y, b * level(train, y, b, apart), to))
+    return out
+
+
 def spreads(s: pd.DataFrame, y: str, mu: np.ndarray, to: pd.DataFrame) -> np.ndarray:
     """How far roads of one kind spread around their expected number, in town and in the country."""
-    k = {}
-    v, g, t = s[y].to_numpy(), s.group.to_numpy(), s.town.to_numpy()
-    for a in np.unique(g):
-        for b in (False, True):
-            m = (g == a) & (t == b)
-            k[a, b] = fit_spread(v[m], mu[m]) if m.sum() > 200 else 2.0
-    return np.array([k.get(x, 2.0) for x in zip(to.group, to.town)])
+    k, v, cell = np.full(20, 2.0), s[y].to_numpy(), _cell(s)
+    for c in np.unique(cell):
+        m = cell == c
+        if m.sum() > 200:
+            k[c] = fit_spread(v[m], mu[m])
+    return k[_cell(to)]

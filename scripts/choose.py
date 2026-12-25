@@ -2,7 +2,7 @@
 
     python scripts/choose.py --raw <folder>
 
-Writes results/choice.json: the split, the scores and which method the frozen rule picks.
+Writes results/choice.json: the split, the scores and which method the rule picks.
 """
 
 from __future__ import annotations
@@ -10,19 +10,23 @@ from __future__ import annotations
 import argparse
 import json
 import time
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from methods import ROOT, STAFFORDSHIRE, formula, load, plain, spreads, trees
+from methods import KEEP, ROOT, STAFFORDSHIRE, forecasts, formula, load, plain, trees
 from road_collision_risk.model import blend
 
-SEED, TOP = 2026, 0.05
+SEED, TOP, ENOUGH = 2026, 0.05, 0.02
+METHODS = {"plain": plain, "formula": formula, "trees": trees}
+NAMES = ["plain", "plain_local", "formula", "formula_local", "formula_local_apart", "trees", "trees_local"]
+S = {}
 
 
-def split(raw: Path, s: pd.DataFrame) -> pd.Series:
-    """For each authority "choose", "test" or "apart"."""
+def split(raw: Path) -> tuple[pd.Series, pd.Series]:
+    """For each authority "choose", "test" or "apart", and its region."""
     import shapely
     from shapely.geometry import shape
 
@@ -58,24 +62,12 @@ def top_share(y, rank, km, share=TOP) -> float:
     return float(y[o[:n]].sum() / y.sum())
 
 
-def predict(train, to, which, y="past"):
-    """Expected number in the three past years, and its spread, by each method."""
+def columns(to: pd.DataFrame, p: dict, share: float = 2 / 3) -> pd.DataFrame:
+    """Each method's expected number in the past years, its spread, and its forecasts for the later ones."""
     out = {}
-    for name, f in which.items():
-        mu = f(train, y, pd.concat([to, train]))
-        out[name] = (mu[: len(to)], spreads(train, y, mu[len(to):], to))
-    return out
-
-
-METHODS = {"plain": plain, "formula": formula, "trees": trees}
-
-
-def columns(s, to, p):
-    """Add each method's forecast for the two later years to the table."""
     for name, (mu, k) in p.items():
-        s.loc[to.index, f"{name}_mu"], s.loc[to.index, f"{name}_k"] = mu, k
-        s.loc[to.index, f"{name}_blend"] = blend(to.past, mu, k)[0] * 2 / 3
-        s.loc[to.index, f"{name}_alone"] = mu * 2 / 3
+        out |= {f"{name}_mu": mu, f"{name}_k": k, f"{name}_blend": blend(to.past, mu, k)[0] * share, f"{name}_alone": mu * share}
+    return pd.DataFrame(out, index=to.index)
 
 
 def scores(s, names):
@@ -99,30 +91,50 @@ def gain(s, a, b, draws=500, seed=0):
     return {"by": float(1 - d[:, 1].sum() / d[:, 0].sum()), "range_95pct": [float(x) for x in np.percentile(g, [2.5, 97.5])], "authorities_better": int((d[:, 1] < d[:, 0]).sum()), "authorities": len(d)}
 
 
+COMPARE = {"formula_against_plain": ("plain_blend", "formula_blend"), "trees_against_formula": ("formula_blend", "trees_blend"), "blend_against_formula_alone": ("formula_alone", "formula_blend"), "local_against_not": ("formula_blend", "formula_local_blend"),
+           "formula_local_against_plain_local": ("plain_local_blend", "formula_local_blend"), "trees_local_against_formula_local": ("formula_local_blend", "trees_local_blend"), "apart_against_local": ("formula_local_blend", "formula_local_apart_blend")}
+
+
+def clear(g) -> bool:
+    return g["by"] >= ENOUGH and g["range_95pct"][0] > 0
+
+
+def begin(raw, codes, fifth):
+    s = load(raw, range(2021, 2024))
+    s = s[s.authority_code.isin(codes)].copy()
+    s["fifth"] = s.authority_code.map(fifth).fillna(-1).astype(int)
+    S["s"] = s
+
+
+def one_fifth(i):
+    s = S["s"]
+    to = s[s.fifth == i]
+    p = columns(to, forecasts(s[s.fifth != i], to, METHODS))
+    return to[KEEP].join(p)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--raw", required=True, type=Path)
     raw, t0 = ap.parse_args().raw, time.time()
-    s = load(raw, range(2021, 2024))
-    part, region = split(raw, s)
-    s = s[s.authority_code.map(part) == "choose"].copy()
+    part, region = split(raw)
+    codes = part.index[part == "choose"]
+    with ProcessPoolExecutor(2, initializer=begin, initargs=(raw, codes, fifths(codes))) as pool:
+        s = pd.concat(pool.map(one_fifth, range(5)))
+    s.to_parquet(raw / "work/choose.parquet")
     print(f"{len(s):,} stretches in {s.authority_code.nunique()} authorities to choose on, {s.past.sum():,} past and {s.later.sum():,} later collisions, {time.time() - t0:.0f} s", flush=True)
-    five = s.authority_code.map(fifths(s.authority_code.unique()))
-    for i in range(5):
-        train, to = s[five != i], s[five == i]
-        columns(s, to, predict(train, to, METHODS))
-        print(f"fifth {i + 1}, {time.time() - t0:.0f} s", flush=True)
-    names = [f"{m}_{k}" for m in METHODS for k in ("alone", "blend")]
-    out = {"authorities": part.to_dict(), "region": region.to_dict(), "stretches": len(s), "scores": scores(s, names)}
-    out["formula_against_plain"], out["trees_against_formula"] = gain(s, "plain_blend", "formula_blend"), gain(s, "formula_blend", "trees_blend")
-    clear = lambda g: g["by"] >= 0.02 and g["range_95pct"][0] > 0  # noqa: E731
-    out["picked"] = "trees" if clear(out["trees_against_formula"]) and clear(out["formula_against_plain"]) else "formula" if clear(out["formula_against_plain"]) else "plain"
+    out = {"authorities": part.to_dict(), "region": region.to_dict(), "stretches": len(s), "scores": scores(s, [f"{m}_{k}" for m in NAMES for k in ("alone", "blend")])}
+    out["compared"] = {k: gain(s, a, b) for k, (a, b) in COMPARE.items()}
+    c = out["compared"]
+    end = "_local" if clear(c["local_against_not"]) else ""
+    best = "plain" if not clear(c[f"formula{end}_against_plain{end}"]) else "trees" if clear(c[f"trees{end}_against_formula{end}"]) else "formula"
+    out["picked"] = best + end + ("_apart" if end and best == "formula" and clear(c["apart_against_local"]) else "")
     (ROOT / "results").mkdir(exist_ok=True)
     (ROOT / "results/choice.json").write_text(json.dumps(out, indent=1) + "\n")
-    print(pd.DataFrame(out["scores"]).T.round(4))
-    print(out["formula_against_plain"], out["trees_against_formula"], out["picked"], sep="\n")
-    print(s.groupby("group")[["plain_k", "formula_k", "trees_k"]].median().round(2))
-    print(f"{time.time() - t0:.0f} s")
+    print(pd.DataFrame(out["scores"]).T.astype(float).round(4).to_string())
+    for k, g in c.items():
+        print(k, {a: b if isinstance(b, int) else np.round(b, 4) for a, b in g.items()})
+    print("picked", out["picked"], f"{time.time() - t0:.0f} s")
 
 
 if __name__ == "__main__":

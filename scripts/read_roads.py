@@ -17,10 +17,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import shapely
+import shapely.geometry
 from rasterio.features import rasterize
 from rasterio.transform import from_origin
+from scipy.ndimage import distance_transform_edt
 
 SIDE, ROWS, COLS = 100, 6600, 6600
+WATER = 3000
 TEXT = ["road_classification", "road_function", "form_of_way", "road_classification_number", "name_1"]
 HEAD = {0: 8, 1: 40, 2: 56, 3: 56, 4: 72}
 """Bytes before the line itself in a GeoPackage geometry, by the kind of box it carries."""
@@ -29,8 +32,27 @@ HEAD = {0: 8, 1: 40, 2: 56, 3: 56, 4: 72}
 def authorities(raw: Path) -> tuple[np.ndarray, list[str], list[str]]:
     """Squares of 100 m, row 0 in the south. 0 is outside England, else the place in the list of names plus one."""
     f = sorted(json.loads((raw / "authorities.geojson").read_text())["features"], key=lambda x: x["properties"]["CTYUA24CD"])
-    grid = rasterize([(x["geometry"], i + 1) for i, x in enumerate(f)], out_shape=(ROWS, COLS), transform=from_origin(0, ROWS * SIDE, SIDE, SIDE), dtype="uint8")[::-1]
+    # the largest first, so that a city inside a county is drawn on top of it: the outline of Nottinghamshire has no hole for Nottingham
+    order = sorted(range(len(f)), key=lambda i: -shapely.geometry.shape(f[i]["geometry"]).area)
+    grid = rasterize([(f[i]["geometry"], i + 1) for i in order], out_shape=(ROWS, COLS), transform=from_origin(0, ROWS * SIDE, SIDE, SIDE), dtype="uint8")[::-1]
+    empty = [x["properties"]["CTYUA24NM"] for i, x in enumerate(f) if not (grid == i + 1).any()]
+    if empty:
+        raise SystemExit(f"no squares for {empty}")
+    grid = over_water(grid, raw)
     return grid, [x["properties"]["CTYUA24CD"] for x in f], [x["properties"]["CTYUA24NM"] for x in f]
+
+
+def over_water(grid: np.ndarray, raw: Path) -> np.ndarray:
+    """The outlines stop where the tide comes in, so Tower Bridge would belong to nobody. Water within WATER of England, and no nearer to Wales or
+    Scotland, goes to the nearest authority."""
+    near = json.loads((raw / "neighbours.geojson").read_text())["features"]
+    other = rasterize([(x["geometry"], 1) for x in near], out_shape=(ROWS, COLS), transform=from_origin(0, ROWS * SIDE, SIDE, SIDE), dtype="uint8")[::-1]
+    there = distance_transform_edt(other == 0).astype(np.float32)
+    far, (row, col) = distance_transform_edt(grid == 0, return_indices=True)
+    fill = (grid == 0) & (other == 0) & (far * SIDE <= WATER) & (far <= there)
+    out = grid.copy()
+    out[fill] = grid[row[fill], col[fill]]
+    return out
 
 
 def bends(xy: np.ndarray, start: np.ndarray, many: np.ndarray) -> np.ndarray:
@@ -82,7 +104,7 @@ def main():
         out[k], out[k + "_words"] = c.cat.codes.to_numpy().astype(np.int32), np.array(c.cat.categories, dtype=str)
     node, _ = pd.factorize(pd.concat([d.a, d.b], ignore_index=True))
     out["a"], out["b"] = node[: len(d)].astype(np.int32), node[len(d):].astype(np.int32)
-    np.savez(raw / "work/links.npz", **out)
+    np.savez_compressed(raw / "work/links.npz", **out)
     print(f"{len(d):,} links, {d.metres.sum() / 1e3:,.0f} km, {node.max() + 1:,} junctions and ends, {time.time() - t0:.0f} s")
 
 

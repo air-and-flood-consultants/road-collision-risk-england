@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this tool, please cite it."
+title: "road-collision-risk-england: recorded injury collisions on a stretch of road beside the number expected on roads like it, with a tested range"
+authors:
+  - name: "Air & Flood Consultants"
+version: 0.1.0
+date-released: 2026-12-25
+license: Apache-2.0
+repository-code: "https://github.com/air-and-flood-consultants/road-collision-risk-england"
+keywords:
+  - road safety
+  - road collisions
+  - STATS19
+  - empirical Bayes
+  - safety performance function
+  - highways
+  - parish councils
+  - OS Open Roads
+  - open data
+  - England

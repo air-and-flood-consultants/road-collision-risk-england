@@ -1,0 +1,2045 @@
+{
+ "years": [
+  2021,
+  2025
+ ],
+ "sure": 0.9,
+ "data": {
+  "great_britain": 513801,
+  "england": 477483,
+  "england_with_a_position": 477446,
+  "matched": 475727,
+  "not_matched": 1719,
+  "by_number": 276968,
+  "by_class": 194119,
+  "another_class": 4640,
+  "within_25_m": 0.9830343873692264,
+  "stretches": 1038111,
+  "km": 311912.46059153817
+ },
+ "choice": {
+  "stretches": 445954,
+  "scores": {
+   "plain_alone": {
+    "deviance_a_thousand": 494.75180477421105,
+    "top_5pct_of_length_holds": 0.3312550330657166,
+    "total_against_real": 1.0257813233468047
+   },
+   "plain_blend": {
+    "deviance_a_thousand": 382.1705955277087,
+    "top_5pct_of_length_holds": 0.41268698601722836,
+    "total_against_real": 1.0362467221217473
+   },
+   "plain_local_alone": {
+    "deviance_a_thousand": 442.89666918506254,
+    "top_5pct_of_length_holds": 0.3638204934234608,
+    "total_against_real": 1.0195437453301666
+   },
+   "plain_local_blend": {
+    "deviance_a_thousand": 373.72804427599186,
+    "top_5pct_of_length_holds": 0.4132482491031992,
+    "total_against_real": 1.0226263101387056
+   },
+   "formula_alone": {
+    "deviance_a_thousand": 405.34880543611774,
+    "top_5pct_of_length_holds": 0.38084140657409893,
+    "total_against_real": 1.016613276454167
+   },
+   "formula_blend": {
+    "deviance_a_thousand": 354.0388431912763,
+    "top_5pct_of_length_holds": 0.4199223992776788,
+    "total_against_real": 1.021047848492413
+   },
+   "formula_local_alone": {
+    "deviance_a_thousand": 387.6472330522146,
+    "top_5pct_of_length_holds": 0.39515361526635595,
+    "total_against_real": 1.026261873960853
+   },
+   "formula_local_blend": {
+    "deviance_a_thousand": 350.6360013877245,
+    "top_5pct_of_length_holds": 0.4221674516215623,
+    "total_against_real": 1.0129935451867542
+   },
+   "formula_local_apart_alone": {
+    "deviance_a_thousand": 384.7429871861349,
+    "top_5pct_of_length_holds": 0.39597110715244394,
+    "total_against_real": 1.0262494647669334
+   },
+   "formula_local_apart_blend": {
+    "deviance_a_thousand": 349.69931834771137,
+    "top_5pct_of_length_holds": 0.42265550647892824,
+    "total_against_real": 1.0161026452017456
+   },
+   "trees_alone": {
+    "deviance_a_thousand": 395.36949297974826,
+    "top_5pct_of_length_holds": 0.3836843261182557,
+    "total_against_real": 1.0132294727094968
+   },
+   "trees_blend": {
+    "deviance_a_thousand": 349.55521940983465,
+    "top_5pct_of_length_holds": 0.4211059323067913,
+    "total_against_real": 1.0217522358228008
+   },
+   "trees_local_alone": {
+    "deviance_a_thousand": 378.5813821376487,
+    "top_5pct_of_length_holds": 0.3959101002952732,
+    "total_against_real": 1.0265791707042846
+   },
+   "trees_local_blend": {
+    "deviance_a_thousand": 344.9740375038813,
+    "top_5pct_of_length_holds": 0.4221064447643915,
+    "total_against_real": 1.0165731966067324
+   },
+   "past_record": {
+    "deviance_a_thousand": null,
+    "top_5pct_of_length_holds": 0.39525122623782916,
+    "total_against_real": 1.0263061568120257
+   }
+  },
+  "compared": {
+   "formula_against_plain": {
+    "by": 0.07361045738641281,
+    "range_95pct": [
+     0.06678503185376693,
+     0.08126568255119056
+    ],
+    "authorities_better": 61,
+    "authorities": 61
+   },
+   "trees_against_formula": {
+    "by": 0.012664214302099408,
+    "range_95pct": [
+     0.009063918698213455,
+     0.01615264802605918
+    ],
+    "authorities_better": 43,
+    "authorities": 61
+   },
+   "blend_against_formula_alone": {
+    "by": 0.1265822460970043,
+    "range_95pct": [
+     0.10813669242539678,
+     0.152925958030383
+    ],
+    "authorities_better": 61,
+    "authorities": 61
+   },
+   "local_against_not": {
+    "by": 0.009611492831913093,
+    "range_95pct": [
+     0.0037967951152477,
+     0.016883877914114206
+    ],
+    "authorities_better": 42,
+    "authorities": 61
+   },
+   "formula_local_against_plain_local": {
+    "by": 0.06178835985670439,
+    "range_95pct": [
+     0.0557571303059601,
+     0.06721124079779701
+    ],
+    "authorities_better": 59,
+    "authorities": 61
+   },
+   "trees_local_against_formula_local": {
+    "by": 0.016147696931959943,
+    "range_95pct": [
+     0.013205860033647298,
+     0.019111297788928745
+    ],
+    "authorities_better": 49,
+    "authorities": 61
+   },
+   "apart_against_local": {
+    "by": 0.00267138296212055,
+    "range_95pct": [
+     0.0015418174603852753,
+     0.004153311837250703
+    ],
+    "authorities_better": 39,
+    "authorities": 61
+   }
+  },
+  "picked": "formula",
+  "authorities": 61
+ },
+ "test": {
+  "authorities": 90,
+  "stretches": 567302,
+  "km": 171521.1541109759,
+  "past": 159713,
+  "later": 102523,
+  "no_past_record": 0.881793119008923,
+  "scores": {
+   "plain_alone": {
+    "deviance_a_thousand": 498.4158953309938,
+    "top_5pct_of_length_holds": 0.37516459721233286,
+    "total_against_real": 1.0488970540513105
+   },
+   "plain_blend": {
+    "deviance_a_thousand": 375.8224140020701,
+    "top_5pct_of_length_holds": 0.4468850891994967,
+    "total_against_real": 1.0641783644726799
+   },
+   "plain_local_alone": {
+    "deviance_a_thousand": 433.43044886691234,
+    "top_5pct_of_length_holds": 0.40095393228836457,
+    "total_against_real": 1.0276759294413447
+   },
+   "plain_local_blend": {
+    "deviance_a_thousand": 366.60812662999007,
+    "top_5pct_of_length_holds": 0.44936258205475843,
+    "total_against_real": 1.0333293273757447
+   },
+   "formula_alone": {
+    "deviance_a_thousand": 402.0598818987559,
+    "top_5pct_of_length_holds": 0.42129083230104464,
+    "total_against_real": 1.0514842577433434
+   },
+   "formula_blend": {
+    "deviance_a_thousand": 348.31709726850914,
+    "top_5pct_of_length_holds": 0.4543760912185558,
+    "total_against_real": 1.0469370496192825
+   },
+   "formula_local_alone": {
+    "deviance_a_thousand": 383.09332878033194,
+    "top_5pct_of_length_holds": 0.43072286218702144,
+    "total_against_real": 1.0371310837907803
+   },
+   "formula_local_blend": {
+    "deviance_a_thousand": 345.21731741309816,
+    "top_5pct_of_length_holds": 0.4567853067116647,
+    "total_against_real": 1.025547768827178
+   },
+   "formula_local_apart_alone": {
+    "deviance_a_thousand": 380.4583341360917,
+    "top_5pct_of_length_holds": 0.4311812959043337,
+    "total_against_real": 1.0361401700588346
+   },
+   "formula_local_apart_blend": {
+    "deviance_a_thousand": 344.45796571721434,
+    "top_5pct_of_length_holds": 0.4574193107887986,
+    "total_against_real": 1.0259655422719427
+   },
+   "trees_alone": {
+    "deviance_a_thousand": 386.9921976397334,
+    "top_5pct_of_length_holds": 0.4235342313432108,
+    "total_against_real": 1.0636251660759921
+   },
+   "trees_blend": {
+    "deviance_a_thousand": 342.2136766368116,
+    "top_5pct_of_length_holds": 0.45558557591954973,
+    "total_against_real": 1.0568235799429608
+   },
+   "trees_local_alone": {
+    "deviance_a_thousand": 371.37123262570486,
+    "top_5pct_of_length_holds": 0.43156169835061403,
+    "total_against_real": 1.0379515416892247
+   },
+   "trees_local_blend": {
+    "deviance_a_thousand": 338.27750571461837,
+    "top_5pct_of_length_holds": 0.4580630687748115,
+    "total_against_real": 1.0292649385730168
+   },
+   "past_record": {
+    "deviance_a_thousand": null,
+    "top_5pct_of_length_holds": 0.42890863513553057,
+    "total_against_real": 1.0385506991927016
+   }
+  },
+  "compared": {
+   "formula_against_plain": {
+    "by": 0.0731870045766071,
+    "range_95pct": [
+     0.0665335434844945,
+     0.07964628678870174
+    ],
+    "authorities_better": 89,
+    "authorities": 90
+   },
+   "trees_against_formula": {
+    "by": 0.017522598458589722,
+    "range_95pct": [
+     0.013879314052829227,
+     0.02107953673294136
+    ],
+    "authorities_better": 74,
+    "authorities": 90
+   },
+   "blend_against_formula_alone": {
+    "by": 0.13366860771197242,
+    "range_95pct": [
+     0.11705163685105861,
+     0.15293820100100247
+    ],
+    "authorities_better": 88,
+    "authorities": 90
+   },
+   "local_against_not": {
+    "by": 0.008899304339980318,
+    "range_95pct": [
+     0.00484897805791732,
+     0.013694746159324112
+    ],
+    "authorities_better": 62,
+    "authorities": 90
+   },
+   "formula_local_against_plain_local": {
+    "by": 0.05834788610259378,
+    "range_95pct": [
+     0.05277437830990139,
+     0.06261627180252934
+    ],
+    "authorities_better": 87,
+    "authorities": 90
+   },
+   "trees_local_against_formula_local": {
+    "by": 0.020102733404232298,
+    "range_95pct": [
+     0.01734377628600444,
+     0.023013536004020656
+    ],
+    "authorities_better": 81,
+    "authorities": 90
+   },
+   "apart_against_local": {
+    "by": 0.002199633846801552,
+    "range_95pct": [
+     0.001370664285559328,
+     0.003147977764733975
+    ],
+    "authorities_better": 63,
+    "authorities": 90
+   }
+  },
+  "parts": {
+   "main roads (motorway, A)": {
+    "stretches": 24674,
+    "later": 44537,
+    "scores": {
+     "plain_alone": {
+      "deviance_a_thousand": 2777.772960990593,
+      "top_5pct_of_length_holds": 0.09421379976199565,
+      "total_against_real": 1.0442401959202647
+     },
+     "plain_blend": {
+      "deviance_a_thousand": 1378.8627169989302,
+      "top_5pct_of_length_holds": 0.3652019669039226,
+      "total_against_real": 1.0603926725406123
+     },
+     "plain_local_alone": {
+      "deviance_a_thousand": 1951.1947481592417,
+      "top_5pct_of_length_holds": 0.3406830275950333,
+      "total_against_real": 1.0767990191929067
+     },
+     "plain_local_blend": {
+      "deviance_a_thousand": 1358.5445494421058,
+      "top_5pct_of_length_holds": 0.3691761905831107,
+      "total_against_real": 1.0438868811126147
+     },
+     "formula_alone": {
+      "deviance_a_thousand": 1920.0003578716128,
+      "top_5pct_of_length_holds": 0.3134921525922267,
+      "total_against_real": 1.0467013058617691
+     },
+     "formula_blend": {
+      "deviance_a_thousand": 1340.6291120688943,
+      "top_5pct_of_length_holds": 0.3672901183285807,
+      "total_against_real": 1.055947754512305
+     },
+     "formula_local_alone": {
+      "deviance_a_thousand": 1667.0064007954577,
+      "top_5pct_of_length_holds": 0.3486314749534095,
+      "total_against_real": 1.052186567750836
+     },
+     "formula_local_blend": {
+      "deviance_a_thousand": 1328.6591639870805,
+      "top_5pct_of_length_holds": 0.36886184520735565,
+      "total_against_real": 1.0411277495598172
+     },
+     "formula_local_apart_alone": {
+      "deviance_a_thousand": 1650.5764516884294,
+      "top_5pct_of_length_holds": 0.3511237847183241,
+      "total_against_real": 1.0593379380617975
+     },
+     "formula_local_apart_blend": {
+      "deviance_a_thousand": 1327.3273382099605,
+      "top_5pct_of_length_holds": 0.36883939196623033,
+      "total_against_real": 1.0393053712012643
+     },
+     "trees_alone": {
+      "deviance_a_thousand": 1764.8781151068379,
+      "top_5pct_of_length_holds": 0.31730920358353726,
+      "total_against_real": 1.0730567769154293
+     },
+     "trees_blend": {
+      "deviance_a_thousand": 1302.1201076191253,
+      "top_5pct_of_length_holds": 0.3672901183285807,
+      "total_against_real": 1.0708074537196974
+     },
+     "trees_local_alone": {
+      "deviance_a_thousand": 1572.2651095185136,
+      "top_5pct_of_length_holds": 0.34732918696813886,
+      "total_against_real": 1.060244665202394
+     },
+     "trees_local_blend": {
+      "deviance_a_thousand": 1278.441438929868,
+      "top_5pct_of_length_holds": 0.3685474998316007,
+      "total_against_real": 1.0478431463026832
+     },
+     "past_record": {
+      "deviance_a_thousand": null,
+      "top_5pct_of_length_holds": 0.3667961470238229,
+      "total_against_real": 1.0586852878879733
+     }
+    },
+    "compared": {
+     "formula_against_plain": {
+      "by": 0.027728362264555773,
+      "range_95pct": [
+       0.01522942351774245,
+       0.041141217920984074
+      ],
+      "authorities_better": 72,
+      "authorities": 90
+     },
+     "trees_against_formula": {
+      "by": 0.028724577217587366,
+      "range_95pct": [
+       0.017857804296002568,
+       0.038264678769448
+      ],
+      "authorities_better": 61,
+      "authorities": 90
+     },
+     "blend_against_formula_alone": {
+      "by": 0.3017558009442104,
+      "range_95pct": [
+       0.2526961419204472,
+       0.35919833500001114
+      ],
+      "authorities_better": 88,
+      "authorities": 90
+     },
+     "local_against_not": {
+      "by": 0.008928605215309138,
+      "range_95pct": [
+       0.0012515623931672636,
+       0.017655799184422435
+      ],
+      "authorities_better": 59,
+      "authorities": 90
+     },
+     "formula_local_against_plain_local": {
+      "by": 0.021998090137933413,
+      "range_95pct": [
+       0.012341229061819997,
+       0.03253024469318997
+      ],
+      "authorities_better": 68,
+      "authorities": 90
+     },
+     "trees_local_against_formula_local": {
+      "by": 0.03779579174129022,
+      "range_95pct": [
+       0.02896401391242629,
+       0.044833828929698595
+      ],
+      "authorities_better": 63,
+      "authorities": 90
+     },
+     "apart_against_local": {
+      "by": 0.001002383314862576,
+      "range_95pct": [
+       -0.0041027604315886585,
+       0.005257150239519633
+      ],
+      "authorities_better": 50,
+      "authorities": 90
+     }
+    },
+    "range_held": 0.7896589671183843,
+    "verdicts": {
+     "more than expected": {
+      "stretches": 1879,
+      "share": 0.07615303558401557,
+      "km": 1585.754565309359,
+      "past": 28241,
+      "expected_past": 10908.145809947768,
+      "later": 14689,
+      "expected_later": 7272.097206631846,
+      "blend_later": 15703.882480441904,
+      "later_against_expected": 2.0199124932769394,
+      "later_against_the_pace_of_the_record": 0.7801954605006906
+     },
+     "too thin to judge": {
+      "stretches": 19583,
+      "share": 0.793669449623085,
+      "km": 15421.8813580564,
+      "past": 37140,
+      "expected_past": 39999.73696295345,
+      "later": 24223,
+      "expected_later": 26666.491308635632,
+      "blend_later": 25463.350413002478,
+      "later_against_expected": 0.9083684733640104,
+      "later_against_the_pace_of_the_record": 0.9783117932148627
+     },
+     "fewer than expected": {
+      "stretches": 3212,
+      "share": 0.1301775147928994,
+      "km": 2826.6228414584602,
+      "past": 5345,
+      "expected_past": 19017.521315847207,
+      "later": 5625,
+      "expected_later": 12678.347543898137,
+      "blend_later": 5861.512249270139,
+      "later_against_expected": 0.4436698063784513,
+      "later_against_the_pace_of_the_record": 1.578578110383536
+     }
+    }
+   },
+   "B roads": {
+    "stretches": 14931,
+    "later": 12580,
+    "scores": {
+     "plain_alone": {
+      "deviance_a_thousand": 1588.4863248398867,
+      "top_5pct_of_length_holds": 0.11271860095389508,
+      "total_against_real": 1.0547984203078915
+     },
+     "plain_blend": {
+      "deviance_a_thousand": 1151.112665208505,
+      "top_5pct_of_length_holds": 0.31017488076311606,
+      "total_against_real": 1.033092154188708
+     },
+     "plain_local_alone": {
+      "deviance_a_thousand": 1362.9354969220308,
+      "top_5pct_of_length_holds": 0.2838632750397456,
+      "total_against_real": 0.9409800100195388
+     },
+     "plain_local_blend": {
+      "deviance_a_thousand": 1132.4122534327514,
+      "top_5pct_of_length_holds": 0.31542130365659776,
+      "total_against_real": 0.9613353747254573
+     },
+     "formula_alone": {
+      "deviance_a_thousand": 1354.1853392258333,
+      "top_5pct_of_length_holds": 0.2717806041335453,
+      "total_against_real": 1.033608993765023
+     },
+     "formula_blend": {
+      "deviance_a_thousand": 1125.6577443882657,
+      "top_5pct_of_length_holds": 0.3174085850556439,
+      "total_against_real": 1.025545045138645
+     },
+     "formula_local_alone": {
+      "deviance_a_thousand": 1269.941008107708,
+      "top_5pct_of_length_holds": 0.3,
+      "total_against_real": 0.9763171830167071
+     },
+     "formula_local_blend": {
+      "deviance_a_thousand": 1111.8982373356957,
+      "top_5pct_of_length_holds": 0.32098569157392687,
+      "total_against_real": 0.9879101290386847
+     },
+     "formula_local_apart_alone": {
+      "deviance_a_thousand": 1274.8615559248856,
+      "top_5pct_of_length_holds": 0.2981717011128776,
+      "total_against_real": 0.9716202331839798
+     },
+     "formula_local_apart_blend": {
+      "deviance_a_thousand": 1112.7033052652812,
+      "top_5pct_of_length_holds": 0.3197138314785374,
+      "total_against_real": 0.9878376708298018
+     },
+     "trees_alone": {
+      "deviance_a_thousand": 1281.8344338318918,
+      "top_5pct_of_length_holds": 0.2748012718600954,
+      "total_against_real": 1.0514646572608226
+     },
+     "trees_blend": {
+      "deviance_a_thousand": 1098.920920817255,
+      "top_5pct_of_length_holds": 0.31979332273449923,
+      "total_against_real": 1.0371067042049846
+     },
+     "trees_local_alone": {
+      "deviance_a_thousand": 1223.1821184850235,
+      "top_5pct_of_length_holds": 0.2944356120826709,
+      "total_against_real": 0.998342078152377
+     },
+     "trees_local_blend": {
+      "deviance_a_thousand": 1082.1265448930128,
+      "top_5pct_of_length_holds": 0.3216216216216216,
+      "total_against_real": 0.994936838089924
+     },
+     "past_record": {
+      "deviance_a_thousand": null,
+      "top_5pct_of_length_holds": 0.3068362480127186,
+      "total_against_real": 1.0190779014308426
+     }
+    },
+    "compared": {
+     "formula_against_plain": {
+      "by": 0.022113318348059963,
+      "range_95pct": [
+       0.005018069325159758,
+       0.04071669296034245
+      ],
+      "authorities_better": 58,
+      "authorities": 89
+     },
+     "trees_against_formula": {
+      "by": 0.023752178407958735,
+      "range_95pct": [
+       0.013123661236834302,
+       0.03286969921374931
+      ],
+      "authorities_better": 59,
+      "authorities": 89
+     },
+     "blend_against_formula_alone": {
+      "by": 0.1687565122867255,
+      "range_95pct": [
+       0.14777481203541581,
+       0.20123212625511236
+      ],
+      "authorities_better": 82,
+      "authorities": 89
+     },
+     "local_against_not": {
+      "by": 0.012223526308209665,
+      "range_95pct": [
+       0.0025843407453372577,
+       0.025813911480616257
+      ],
+      "authorities_better": 57,
+      "authorities": 89
+     },
+     "formula_local_against_plain_local": {
+      "by": 0.018115325081365374,
+      "range_95pct": [
+       0.006080043608576244,
+       0.031327129723644875
+      ],
+      "authorities_better": 61,
+      "authorities": 89
+     },
+     "trees_local_against_formula_local": {
+      "by": 0.02677555503102602,
+      "range_95pct": [
+       0.017458449556482764,
+       0.035866088921825176
+      ],
+      "authorities_better": 55,
+      "authorities": 89
+     },
+     "apart_against_local": {
+      "by": -0.0007240482110257851,
+      "range_95pct": [
+       -0.00449816947426136,
+       0.003019549419608368
+      ],
+      "authorities_better": 42,
+      "authorities": 89
+     }
+    },
+    "range_held": 0.7915100799784687,
+    "verdicts": {
+     "more than expected": {
+      "stretches": 711,
+      "share": 0.047619047619047616,
+      "km": 605.0612703725787,
+      "past": 5848,
+      "expected_past": 1838.6016374604017,
+      "later": 2696,
+      "expected_later": 1225.734424973601,
+      "blend_later": 2760.7357091059243,
+      "later_against_expected": 2.1994976603990413,
+      "later_against_the_pace_of_the_record": 0.6915184678522572
+     },
+     "too thin to judge": {
+      "stretches": 13326,
+      "share": 0.8925055254169179,
+      "km": 10429.732624988208,
+      "past": 12891,
+      "expected_past": 14612.067799543322,
+      "later": 8906,
+      "expected_later": 9741.378533028881,
+      "blend_later": 9210.679365543758,
+      "later_against_expected": 0.9142443207399787,
+      "later_against_the_pace_of_the_record": 1.0363043984175007
+     },
+     "fewer than expected": {
+      "stretches": 894,
+      "share": 0.059875426964034556,
+      "km": 820.1562650455833,
+      "past": 491,
+      "expected_past": 3053.5322753422615,
+      "later": 978,
+      "expected_later": 2035.6881835615077,
+      "blend_later": 929.94159319447,
+      "later_against_expected": 0.48042721272221306,
+      "later_against_the_pace_of_the_record": 2.9877800407331976
+     }
+    }
+   },
+   "minor roads in towns": {
+    "stretches": 383225,
+    "later": 31920,
+    "scores": {
+     "plain_alone": {
+      "deviance_a_thousand": 346.8742606812828,
+      "top_5pct_of_length_holds": 0.1431390977443609,
+      "total_against_real": 1.0410787402679231
+     },
+     "plain_blend": {
+      "deviance_a_thousand": 292.99527375492397,
+      "top_5pct_of_length_holds": 0.2918859649122807,
+      "total_against_real": 1.0948285493059764
+     },
+     "plain_local_alone": {
+      "deviance_a_thousand": 318.05495168851417,
+      "top_5pct_of_length_holds": 0.20551378446115287,
+      "total_against_real": 1.0777057822736935
+     },
+     "plain_local_blend": {
+      "deviance_a_thousand": 282.97241044345657,
+      "top_5pct_of_length_holds": 0.2962406015037594,
+      "total_against_real": 1.1147607538060622
+     },
+     "formula_alone": {
+      "deviance_a_thousand": 283.7656743069708,
+      "top_5pct_of_length_holds": 0.24965538847117794,
+      "total_against_real": 1.0680508286700732
+     },
+     "formula_blend": {
+      "deviance_a_thousand": 261.91310349222977,
+      "top_5pct_of_length_holds": 0.30579573934837095,
+      "total_against_real": 1.056989660160893
+     },
+     "formula_local_alone": {
+      "deviance_a_thousand": 277.98235091631,
+      "top_5pct_of_length_holds": 0.2612155388471178,
+      "total_against_real": 1.0834442675857827
+     },
+     "formula_local_blend": {
+      "deviance_a_thousand": 259.46782965196394,
+      "top_5pct_of_length_holds": 0.3078634085213033,
+      "total_against_real": 1.054671382360417
+     },
+     "formula_local_apart_alone": {
+      "deviance_a_thousand": 275.30118665945736,
+      "top_5pct_of_length_holds": 0.2660401002506266,
+      "total_against_real": 1.0720785211000698
+     },
+     "formula_local_apart_blend": {
+      "deviance_a_thousand": 258.63931177792665,
+      "top_5pct_of_length_holds": 0.30930451127819547,
+      "total_against_real": 1.0581128175950771
+     },
+     "trees_alone": {
+      "deviance_a_thousand": 276.7069545097255,
+      "top_5pct_of_length_holds": 0.25664160401002506,
+      "total_against_real": 1.0633380919346822
+     },
+     "trees_blend": {
+      "deviance_a_thousand": 258.1911092943599,
+      "top_5pct_of_length_holds": 0.3088659147869674,
+      "total_against_real": 1.0540930237345274
+     },
+     "trees_local_alone": {
+      "deviance_a_thousand": 271.3838974412428,
+      "top_5pct_of_length_holds": 0.26719924812030077,
+      "total_against_real": 1.0619820058721263
+     },
+     "trees_local_blend": {
+      "deviance_a_thousand": 255.90640246685865,
+      "top_5pct_of_length_holds": 0.31146616541353384,
+      "total_against_real": 1.0441188625610645
+     },
+     "past_record": {
+      "deviance_a_thousand": null,
+      "top_5pct_of_length_holds": 0.2701127819548872,
+      "total_against_real": 1.0337928153717626
+     }
+    },
+    "compared": {
+     "formula_against_plain": {
+      "by": 0.10608420355849446,
+      "range_95pct": [
+       0.09815805692054587,
+       0.11527747088747017
+      ],
+      "authorities_better": 88,
+      "authorities": 90
+     },
+     "trees_against_formula": {
+      "by": 0.014210797964067101,
+      "range_95pct": [
+       0.011814224389901543,
+       0.016413148037251326
+      ],
+      "authorities_better": 78,
+      "authorities": 90
+     },
+     "blend_against_formula_alone": {
+      "by": 0.07700921144923767,
+      "range_95pct": [
+       0.06552659363905498,
+       0.09106529608521595
+      ],
+      "authorities_better": 89,
+      "authorities": 90
+     },
+     "local_against_not": {
+      "by": 0.009336202762144197,
+      "range_95pct": [
+       0.004458547400982921,
+       0.01393672422271949
+      ],
+      "authorities_better": 62,
+      "authorities": 90
+     },
+     "formula_local_against_plain_local": {
+      "by": 0.08306315359387084,
+      "range_95pct": [
+       0.07579235125157478,
+       0.08904792250660357
+      ],
+      "authorities_better": 87,
+      "authorities": 90
+     },
+     "trees_local_against_formula_local": {
+      "by": 0.013725891143739677,
+      "range_95pct": [
+       0.011697410772598369,
+       0.015907951091995838
+      ],
+      "authorities_better": 80,
+      "authorities": 90
+     },
+     "apart_against_local": {
+      "by": 0.0031931429616862683,
+      "range_95pct": [
+       0.001634360833609852,
+       0.005201280072858592
+      ],
+      "authorities_better": 57,
+      "authorities": 90
+     }
+    },
+    "range_held": 0.8015845732791633,
+    "verdicts": {
+     "more than expected": {
+      "stretches": 2719,
+      "share": 0.0070950486006915,
+      "km": 1333.3464184182321,
+      "past": 12537,
+      "expected_past": 2468.319543611593,
+      "later": 4458,
+      "expected_later": 1645.5463624077283,
+      "blend_later": 4564.894647582713,
+      "later_against_expected": 2.7091305974978117,
+      "later_against_the_pace_of_the_record": 0.533381191672649
+     },
+     "too thin to judge": {
+      "stretches": 378618,
+      "share": 0.9879783417052646,
+      "km": 65511.32675537999,
+      "past": 36526,
+      "expected_past": 44003.8331686216,
+      "later": 26057,
+      "expected_later": 29335.888779081062,
+      "blend_later": 28016.2858704893,
+      "later_against_expected": 0.8882294378815895,
+      "later_against_the_pace_of_the_record": 1.0700733723922684
+     },
+     "fewer than expected": {
+      "stretches": 1888,
+      "share": 0.004926609694043969,
+      "km": 1524.8109008551016,
+      "past": 435,
+      "expected_past": 4666.120964489919,
+      "later": 1405,
+      "expected_later": 3110.747309659946,
+      "blend_later": 1157.9294342636895,
+      "later_against_expected": 0.45165995824764976,
+      "later_against_the_pace_of_the_record": 4.844827586206897
+     }
+    }
+   },
+   "minor roads in the country": {
+    "stretches": 130345,
+    "later": 8419,
+    "scores": {
+     "plain_alone": {
+      "deviance_a_thousand": 331.04448529725704,
+      "top_5pct_of_length_holds": 0.06259650789880034,
+      "total_against_real": 1.0561493549011314
+     },
+     "plain_blend": {
+      "deviance_a_thousand": 293.9538232274669,
+      "top_5pct_of_length_holds": 0.2440907471196104,
+      "total_against_real": 1.0168237513911527
+     },
+     "plain_local_alone": {
+      "deviance_a_thousand": 323.2250233599862,
+      "top_5pct_of_length_holds": 0.16213326998455874,
+      "total_against_real": 0.7089053973857408
+     },
+     "plain_local_blend": {
+      "deviance_a_thousand": 290.9338667055716,
+      "top_5pct_of_length_holds": 0.2557310844518351,
+      "total_against_real": 0.7849856327388184
+     },
+     "formula_alone": {
+      "deviance_a_thousand": 301.8879668588032,
+      "top_5pct_of_length_holds": 0.2076256087421309,
+      "total_against_real": 1.0197648469193528
+     },
+     "formula_blend": {
+      "deviance_a_thousand": 281.0575033984199,
+      "top_5pct_of_length_holds": 0.2557310844518351,
+      "total_against_real": 0.9793050154718131
+     },
+     "formula_local_alone": {
+      "deviance_a_thousand": 297.9491199398903,
+      "top_5pct_of_length_holds": 0.21582135645563605,
+      "total_against_real": 0.8880768228135787
+     },
+     "formula_local_blend": {
+      "deviance_a_thousand": 279.85031823098785,
+      "top_5pct_of_length_holds": 0.26321415845112245,
+      "total_against_real": 0.889552203105397
+     },
+     "formula_local_apart_alone": {
+      "deviance_a_thousand": 296.7961013420142,
+      "top_5pct_of_length_holds": 0.21570257750326643,
+      "total_against_real": 0.8897348872382292
+     },
+     "formula_local_apart_blend": {
+      "deviance_a_thousand": 279.001924005371,
+      "top_5pct_of_length_holds": 0.26345171635586173,
+      "total_against_real": 0.890421740651542
+     },
+     "trees_alone": {
+      "deviance_a_thousand": 294.4124542336899,
+      "top_5pct_of_length_holds": 0.2183157144553985,
+      "total_against_real": 1.0091755590601077
+     },
+     "trees_blend": {
+      "deviance_a_thousand": 275.77174518971407,
+      "top_5pct_of_length_holds": 0.26428316902244925,
+      "total_against_real": 1.00829543115354
+     },
+     "trees_local_alone": {
+      "deviance_a_thousand": 289.51753118332965,
+      "top_5pct_of_length_holds": 0.22532367264520728,
+      "total_against_real": 0.8901989881444307
+     },
+     "trees_local_blend": {
+      "deviance_a_thousand": 273.0265530433442,
+      "top_5pct_of_length_holds": 0.27271647464069365,
+      "total_against_real": 0.9185393139118929
+     },
+     "past_record": {
+      "deviance_a_thousand": null,
+      "top_5pct_of_length_holds": 0.24420952607198004,
+      "total_against_real": 0.9756503147642238
+     }
+    },
+    "compared": {
+     "formula_against_plain": {
+      "by": 0.043871924125536865,
+      "range_95pct": [
+       0.031133770159756102,
+       0.06145148729864963
+      ],
+      "authorities_better": 69,
+      "authorities": 86
+     },
+     "trees_against_formula": {
+      "by": 0.01880667886390841,
+      "range_95pct": [
+       0.011850628351306128,
+       0.02480882704860136
+      ],
+      "authorities_better": 64,
+      "authorities": 86
+     },
+     "blend_against_formula_alone": {
+      "by": 0.06900064178485732,
+      "range_95pct": [
+       0.05982771902804726,
+       0.07952874627697024
+      ],
+      "authorities_better": 77,
+      "authorities": 86
+     },
+     "local_against_not": {
+      "by": 0.004295153670816232,
+      "range_95pct": [
+       -0.0030024983513638856,
+       0.012204729525984769
+      ],
+      "authorities_better": 48,
+      "authorities": 86
+     },
+     "formula_local_against_plain_local": {
+      "by": 0.03809645332834477,
+      "range_95pct": [
+       0.026191290478811823,
+       0.052884483640707386
+      ],
+      "authorities_better": 68,
+      "authorities": 86
+     },
+     "trees_local_against_formula_local": {
+      "by": 0.024383624899119716,
+      "range_95pct": [
+       0.01885408264425904,
+       0.030505993270231516
+      ],
+      "authorities_better": 65,
+      "authorities": 86
+     },
+     "apart_against_local": {
+      "by": 0.003031600003100765,
+      "range_95pct": [
+       0.0014008314313178395,
+       0.00486073355173734
+      ],
+      "authorities_better": 57,
+      "authorities": 86
+     }
+    },
+    "range_held": 0.797524140933245,
+    "verdicts": {
+     "more than expected": {
+      "stretches": 1146,
+      "share": 0.008792051862365261,
+      "km": 1007.9305018424243,
+      "past": 3162,
+      "expected_past": 319.25569501847355,
+      "later": 857,
+      "expected_later": 212.83713001231567,
+      "blend_later": 778.5788646054049,
+      "later_against_expected": 4.026553073471768,
+      "later_against_the_pace_of_the_record": 0.40654648956356737
+     },
+     "too thin to judge": {
+      "stretches": 128776,
+      "share": 0.9879627143350339,
+      "km": 67781.06506359788,
+      "past": 9144,
+      "expected_past": 12021.806359435494,
+      "later": 7415,
+      "expected_later": 8014.537572956996,
+      "blend_later": 7359.671506824985,
+      "later_against_expected": 0.9251937410612457,
+      "later_against_the_pace_of_the_record": 1.2163713910761156
+     },
+     "fewer than expected": {
+      "stretches": 423,
+      "share": 0.0032452338026007902,
+      "km": 437.76569359048085,
+      "past": 15,
+      "expected_past": 537.03831486708,
+      "later": 147,
+      "expected_later": 358.02554324472,
+      "blend_later": 106.51855382680654,
+      "later_against_expected": 0.410585229946908,
+      "later_against_the_pace_of_the_record": 14.7
+     }
+    }
+   },
+   "roundabouts": {
+    "stretches": 5554,
+    "later": 3277,
+    "scores": {
+     "plain_alone": {
+      "deviance_a_thousand": 1403.728084021786,
+      "top_5pct_of_length_holds": 0.07720476045163259,
+      "total_against_real": 1.1118043417414283
+     },
+     "plain_blend": {
+      "deviance_a_thousand": 1016.0371308836167,
+      "top_5pct_of_length_holds": 0.22764723832773878,
+      "total_against_real": 1.0625591318502763
+     },
+     "plain_local_alone": {
+      "deviance_a_thousand": 1259.6852563490459,
+      "top_5pct_of_length_holds": 0.16570033567287154,
+      "total_against_real": 0.9810620111370466
+     },
+     "plain_local_blend": {
+      "deviance_a_thousand": 996.3023841163268,
+      "top_5pct_of_length_holds": 0.23619163869392737,
+      "total_against_real": 1.0102627511774653
+     },
+     "formula_alone": {
+      "deviance_a_thousand": 1153.2038899489573,
+      "top_5pct_of_length_holds": 0.16173329264571254,
+      "total_against_real": 1.0742035168285595
+     },
+     "formula_blend": {
+      "deviance_a_thousand": 950.6279474477598,
+      "top_5pct_of_length_holds": 0.23130912419896246,
+      "total_against_real": 1.055551300594776
+     },
+     "formula_local_alone": {
+      "deviance_a_thousand": 1096.166812902475,
+      "top_5pct_of_length_holds": 0.17699115044247787,
+      "total_against_real": 1.0059034029092795
+     },
+     "formula_local_blend": {
+      "deviance_a_thousand": 938.3838185308488,
+      "top_5pct_of_length_holds": 0.2419896246566982,
+      "total_against_real": 1.0165772195948293
+     },
+     "formula_local_apart_alone": {
+      "deviance_a_thousand": 1094.939524868554,
+      "top_5pct_of_length_holds": 0.18187366493744278,
+      "total_against_real": 0.987755178211416
+     },
+     "formula_local_apart_blend": {
+      "deviance_a_thousand": 939.4255474158133,
+      "top_5pct_of_length_holds": 0.23954836740921576,
+      "total_against_real": 1.010235946683999
+     },
+     "trees_alone": {
+      "deviance_a_thousand": 1145.8515685303053,
+      "top_5pct_of_length_holds": 0.15593530668294173,
+      "total_against_real": 1.0820657384905188
+     },
+     "trees_blend": {
+      "deviance_a_thousand": 947.2421463222689,
+      "top_5pct_of_length_holds": 0.23100396704302717,
+      "total_against_real": 1.0660984240055174
+     },
+     "trees_local_alone": {
+      "deviance_a_thousand": 1085.9479234829562,
+      "top_5pct_of_length_holds": 0.18431492218492523,
+      "total_against_real": 1.0233549045433277
+     },
+     "trees_local_blend": {
+      "deviance_a_thousand": 934.2215951678376,
+      "top_5pct_of_length_holds": 0.23588648153799208,
+      "total_against_real": 1.0355289807544537
+     },
+     "past_record": {
+      "deviance_a_thousand": null,
+      "top_5pct_of_length_holds": 0.22581629539212694,
+      "total_against_real": 1.0245142915268028
+     }
+    },
+    "compared": {
+     "formula_against_plain": {
+      "by": 0.06437676483237653,
+      "range_95pct": [
+       0.046445080900326396,
+       0.08079114743996334
+      ],
+      "authorities_better": 66,
+      "authorities": 89
+     },
+     "trees_against_formula": {
+      "by": 0.0035616469456645206,
+      "range_95pct": [
+       -0.003752252814892415,
+       0.01156288165942502
+      ],
+      "authorities_better": 42,
+      "authorities": 89
+     },
+     "blend_against_formula_alone": {
+      "by": 0.17566359623549666,
+      "range_95pct": [
+       0.14345524306550114,
+       0.21007262200120794
+      ],
+      "authorities_better": 77,
+      "authorities": 89
+     },
+     "local_against_not": {
+      "by": 0.012880043080770065,
+      "range_95pct": [
+       0.003073548754644573,
+       0.026977880170210234
+      ],
+      "authorities_better": 47,
+      "authorities": 89
+     },
+     "formula_local_against_plain_local": {
+      "by": 0.05813352101616154,
+      "range_95pct": [
+       0.03725734662502482,
+       0.07443533423877376
+      ],
+      "authorities_better": 60,
+      "authorities": 89
+     },
+     "trees_local_against_formula_local": {
+      "by": 0.004435523376274175,
+      "range_95pct": [
+       -0.004235292138429753,
+       0.013109438745751083
+      ],
+      "authorities_better": 46,
+      "authorities": 89
+     },
+     "apart_against_local": {
+      "by": -0.0011101309127385939,
+      "range_95pct": [
+       -0.00487058933290801,
+       0.0029396946857709744
+      ],
+      "authorities_better": 41,
+      "authorities": 89
+     }
+    },
+    "range_held": 0.8033185999685923,
+    "verdicts": {
+     "more than expected": {
+      "stretches": 231,
+      "share": 0.04159164566078502,
+      "km": 46.408773432016375,
+      "past": 1574,
+      "expected_past": 411.1411019895768,
+      "later": 699,
+      "expected_later": 274.0940679930512,
+      "blend_later": 692.1229587562598,
+      "later_against_expected": 2.550219364899648,
+      "later_against_the_pace_of_the_record": 0.6661372299872935
+     },
+     "too thin to judge": {
+      "stretches": 5042,
+      "share": 0.9078141879726324,
+      "km": 732.7467643538564,
+      "past": 3402,
+      "expected_past": 4129.236190879587,
+      "later": 2341,
+      "expected_later": 2752.8241272530586,
+      "blend_later": 2568.5235008392747,
+      "later_against_expected": 0.8503994050415409,
+      "later_against_the_pace_of_the_record": 1.0321869488536155
+     },
+     "fewer than expected": {
+      "stretches": 281,
+      "share": 0.05059416636658264,
+      "km": 77.28622948920727,
+      "past": 60,
+      "expected_past": 739.8700941016205,
+      "later": 237,
+      "expected_later": 493.2467294010804,
+      "blend_later": 198.39515245354664,
+      "later_against_expected": 0.4804897546665433,
+      "later_against_the_pace_of_the_record": 5.925
+     }
+    }
+   },
+   "slip roads": {
+    "stretches": 8573,
+    "later": 1790,
+    "scores": {
+     "plain_alone": {
+      "deviance_a_thousand": 772.0386251119284,
+      "top_5pct_of_length_holds": 0.06424581005586592,
+      "total_against_real": 1.1134331302664924
+     },
+     "plain_blend": {
+      "deviance_a_thousand": 671.164134666988,
+      "top_5pct_of_length_holds": 0.21564245810055865,
+      "total_against_real": 1.0559653476620767
+     },
+     "plain_local_alone": {
+      "deviance_a_thousand": 744.0248382155966,
+      "top_5pct_of_length_holds": 0.17150837988826817,
+      "total_against_real": 1.1072120385540587
+     },
+     "plain_local_blend": {
+      "deviance_a_thousand": 659.2100309336588,
+      "top_5pct_of_length_holds": 0.2212290502793296,
+      "total_against_real": 1.0347738845019716
+     },
+     "formula_alone": {
+      "deviance_a_thousand": 699.3308071324907,
+      "top_5pct_of_length_holds": 0.18268156424581006,
+      "total_against_real": 1.1082881194867185
+     },
+     "formula_blend": {
+      "deviance_a_thousand": 633.2941135622323,
+      "top_5pct_of_length_holds": 0.23687150837988827,
+      "total_against_real": 1.096147954143608
+     },
+     "formula_local_alone": {
+      "deviance_a_thousand": 674.4816903217434,
+      "top_5pct_of_length_holds": 0.21564245810055865,
+      "total_against_real": 1.0222801839517275
+     },
+     "formula_local_blend": {
+      "deviance_a_thousand": 622.1804890816046,
+      "top_5pct_of_length_holds": 0.24860335195530725,
+      "total_against_real": 1.0391306293382303
+     },
+     "formula_local_apart_alone": {
+      "deviance_a_thousand": 677.0107784303052,
+      "top_5pct_of_length_holds": 0.21787709497206703,
+      "total_against_real": 1.048706282601932
+     },
+     "formula_local_apart_blend": {
+      "deviance_a_thousand": 623.6229490814361,
+      "top_5pct_of_length_holds": 0.24581005586592178,
+      "total_against_real": 1.0550609523201755
+     },
+     "trees_alone": {
+      "deviance_a_thousand": 708.6785910449942,
+      "top_5pct_of_length_holds": 0.17374301675977655,
+      "total_against_real": 1.1418756918825583
+     },
+     "trees_blend": {
+      "deviance_a_thousand": 635.7476393959518,
+      "top_5pct_of_length_holds": 0.23631284916201117,
+      "total_against_real": 1.1074172588410438
+     },
+     "trees_local_alone": {
+      "deviance_a_thousand": 682.6816775495422,
+      "top_5pct_of_length_holds": 0.2,
+      "total_against_real": 1.0547826706780716
+     },
+     "trees_local_blend": {
+      "deviance_a_thousand": 624.9814720170906,
+      "top_5pct_of_length_holds": 0.23854748603351955,
+      "total_against_real": 1.052708726570836
+     },
+     "past_record": {
+      "deviance_a_thousand": null,
+      "top_5pct_of_length_holds": 0.20837988826815643,
+      "total_against_real": 1.0808193668528863
+     }
+    },
+    "compared": {
+     "formula_against_plain": {
+      "by": 0.05642438138257455,
+      "range_95pct": [
+       0.04167385445217024,
+       0.07142136723443837
+      ],
+      "authorities_better": 66,
+      "authorities": 89
+     },
+     "trees_against_formula": {
+      "by": -0.0038742280737755763,
+      "range_95pct": [
+       -0.009193812349142887,
+       0.002625790155561749
+      ],
+      "authorities_better": 37,
+      "authorities": 89
+     },
+     "blend_against_formula_alone": {
+      "by": 0.09442840626603122,
+      "range_95pct": [
+       0.0694682353593084,
+       0.11654755851758347
+      ],
+      "authorities_better": 67,
+      "authorities": 89
+     },
+     "local_against_not": {
+      "by": 0.017548914860607834,
+      "range_95pct": [
+       0.009615934570724622,
+       0.028003193353591006
+      ],
+      "authorities_better": 61,
+      "authorities": 89
+     },
+     "formula_local_against_plain_local": {
+      "by": 0.05617260071059316,
+      "range_95pct": [
+       0.04167316071623123,
+       0.07040519824865153
+      ],
+      "authorities_better": 67,
+      "authorities": 89
+     },
+     "trees_local_against_formula_local": {
+      "by": -0.004501881663985463,
+      "range_95pct": [
+       -0.010110776161719431,
+       0.0023384819118843253
+      ],
+      "authorities_better": 37,
+      "authorities": 89
+     },
+     "apart_against_local": {
+      "by": -0.0023183947827754015,
+      "range_95pct": [
+       -0.006071746023521274,
+       0.0007899016726708234
+      ],
+      "authorities_better": 44,
+      "authorities": 89
+     }
+    },
+    "range_held": 0.8078238257888949,
+    "verdicts": {
+     "more than expected": {
+      "stretches": 191,
+      "share": 0.02227924880438586,
+      "km": 50.324800458684564,
+      "past": 799,
+      "expected_past": 115.05602464585517,
+      "later": 241,
+      "expected_later": 76.70401643057014,
+      "blend_later": 254.77589561262317,
+      "later_against_expected": 3.14194759564051,
+      "later_against_the_pace_of_the_record": 0.4524405506883605
+     },
+     "too thin to judge": {
+      "stretches": 8305,
+      "share": 0.9687390645048408,
+      "km": 1294.766502537666,
+      "past": 2101,
+      "expected_past": 2743.197363353524,
+      "later": 1520,
+      "expected_later": 1828.7982422356827,
+      "blend_later": 1678.2884086900033,
+      "later_against_expected": 0.8311469055995041,
+      "later_against_the_pace_of_the_record": 1.0851975249881007
+     },
+     "fewer than expected": {
+      "stretches": 77,
+      "share": 0.008981686690773358,
+      "km": 34.16678178977966,
+      "past": 2,
+      "expected_past": 117.50021282245972,
+      "later": 29,
+      "expected_later": 78.33347521497315,
+      "blend_later": 29.0405336144321,
+      "later_against_expected": 0.3702120954089467,
+      "later_against_the_pace_of_the_record": 21.75
+     }
+    }
+   }
+  },
+  "range_held": 0.7999790583611595,
+  "range_held_where_something_was_recorded": 0.795879691304013,
+  "range_held_where_one_or_more_expected": 0.801155213531641,
+  "range_held_by_kind": {
+   "motorway": 0.8001835602888242,
+   "trunk A road": 0.7966272427574389,
+   "A road": 0.7877875011963972,
+   "B road": 0.7915100799784687,
+   "C road": 0.796219871281236,
+   "unclassified road": 0.8014180181357158,
+   "local road": 0.7992910444330178,
+   "roundabout": 0.7966287622235885,
+   "roundabout on a main road": 0.80840542112557,
+   "slip road": 0.8078238257888949
+  },
+  "range_held_by_authority": {
+   "lowest": [
+    "City of London",
+    0.754113896275167
+   ],
+   "low_tenth": 0.78176218957789,
+   "high_tenth": 0.8117379573125547,
+   "highest": [
+    "Islington",
+    0.8194303734810203
+   ]
+  },
+  "verdicts": {
+   "more than expected": {
+    "stretches": 6877,
+    "share": 0.0121222911253618,
+    "km": 4628.826329833295,
+    "past": 52161,
+    "expected_past": 16060.519812673669,
+    "later": 23640,
+    "expected_later": 10707.013208449112,
+    "blend_later": 24754.99055610483,
+    "later_against_expected": 2.207898649209213,
+    "later_against_the_pace_of_the_record": 0.679818255018117
+   },
+   "too thin to judge": {
+    "stretches": 553650,
+    "share": 0.9759352161635249,
+    "km": 161171.519068914,
+    "past": 101204,
+    "expected_past": 117509.87784478697,
+    "later": 70462,
+    "expected_later": 78339.91856319131,
+    "blend_later": 74296.79906538982,
+    "later_against_expected": 0.8994392806671512,
+    "later_against_the_pace_of_the_record": 1.0443559543101064
+   },
+   "fewer than expected": {
+    "stretches": 6775,
+    "share": 0.011942492711113304,
+    "km": 5720.808712228612,
+    "past": 6348,
+    "expected_past": 28131.58317747055,
+    "later": 8421,
+    "expected_later": 18754.388784980365,
+    "blend_later": 8283.337516623085,
+    "later_against_expected": 0.44901489974144293,
+    "later_against_the_pace_of_the_record": 1.9898393194706994
+   }
+  },
+  "verdicts_in_the_authority": {
+   "more than expected": {
+    "stretches": 5753,
+    "share": 0.010140983109525438,
+    "km": 3996.67246226228,
+    "past": 42478,
+    "expected_past": 14626.68918969207,
+    "later": 18301,
+    "expected_later": 9751.12612646138,
+    "blend_later": 19618.367838409227,
+    "later_against_expected": 1.8768088693199287,
+    "later_against_the_pace_of_the_record": 0.6462521775978153
+   },
+   "too thin to judge": {
+    "stretches": 557013,
+    "share": 0.9818632756450709,
+    "km": 163867.32764839265,
+    "past": 110365,
+    "expected_past": 121227.18279088479,
+    "later": 76494,
+    "expected_later": 80818.12186058986,
+    "blend_later": 80705.32709387223,
+    "later_against_expected": 0.9464956403212523,
+    "later_against_the_pace_of_the_record": 1.039650251438409
+   },
+   "fewer than expected": {
+    "stretches": 4536,
+    "share": 0.007995741245403682,
+    "km": 3657.1540003210066,
+    "past": 6870,
+    "expected_past": 23640.813174646377,
+    "later": 7728,
+    "expected_later": 15760.54211643092,
+    "blend_later": 7011.432205836265,
+    "later_against_expected": 0.4903384631638583,
+    "later_against_the_pace_of_the_record": 1.6873362445414848
+   }
+  },
+  "verdicts_both_ways": {
+   "more than expected": {
+    "stretches": 5378,
+    "share": 0.009479959527729499,
+    "km": 3665.2320172949194,
+    "past": 40310,
+    "expected_past": 10800.642856661783,
+    "later": 17426,
+    "expected_later": 7200.4285711078555,
+    "blend_later": 18429.590254348765,
+    "later_against_expected": 2.420133722306871,
+    "later_against_the_pace_of_the_record": 0.6484495162490698
+   },
+   "too thin to judge": {
+    "stretches": 558512,
+    "share": 0.9845056072427032,
+    "km": 164965.06607482999,
+    "past": 115935,
+    "expected_past": 134393.44674897316,
+    "later": 80138,
+    "expected_later": 89595.63116598212,
+    "blend_later": 84470.58898935514,
+    "later_against_expected": 0.8944409337497583,
+    "later_against_the_pace_of_the_record": 1.0368482339241816
+   },
+   "fewer than expected": {
+    "stretches": 3412,
+    "share": 0.0060144332295673205,
+    "km": 2890.856018851015,
+    "past": 3468,
+    "expected_past": 16507.891229296227,
+    "later": 4959,
+    "expected_later": 11005.260819530817,
+    "blend_later": 4434.947894413799,
+    "later_against_expected": 0.45060267823906197,
+    "later_against_the_pace_of_the_record": 2.1448961937716264
+   }
+  },
+  "record_against_later": {
+   "0": {
+    "stretches": 500243,
+    "past_a_year": 0.0,
+    "later_a_year": 13509.5,
+    "blend_a_year": 13206.992660315254
+   },
+   "1": {
+    "stretches": 39690,
+    "past_a_year": 13230.0,
+    "later_a_year": 7976.5,
+    "blend_a_year": 8257.714820804054
+   },
+   "2": {
+    "stretches": 12268,
+    "past_a_year": 8178.666666666667,
+    "later_a_year": 5397.0,
+    "blend_a_year": 5732.471227470418
+   },
+   "3 to 4": {
+    "stretches": 8564,
+    "past_a_year": 9548.333333333334,
+    "later_a_year": 6742.5,
+    "blend_a_year": 7206.789657382437
+   },
+   "5 to 9": {
+    "stretches": 4638,
+    "past_a_year": 9677.666666666666,
+    "later_a_year": 7240.5,
+    "blend_a_year": 7917.383731360966
+   },
+   "10 or more": {
+    "stretches": 1899,
+    "past_a_year": 12603.0,
+    "later_a_year": 10395.5,
+    "blend_a_year": 11346.211471725728
+   }
+  },
+  "fatal_and_serious": {
+   "past": 35446,
+   "later": 24836,
+   "scores": {
+    "plain_blend": {
+     "deviance_a_thousand": 166.28903186796705,
+     "top_5pct_of_length_holds": 0.393420840715091,
+     "total_against_real": 0.9749470861189716
+    },
+    "formula_blend": {
+     "deviance_a_thousand": 161.9593084770891,
+     "top_5pct_of_length_holds": 0.3992188758254147,
+     "total_against_real": 0.9591514542602948
+    },
+    "trees_blend": {
+     "deviance_a_thousand": 159.22836898511127,
+     "top_5pct_of_length_holds": 0.3984538573039137,
+     "total_against_real": 0.9682089997363986
+    },
+    "past_record": {
+     "deviance_a_thousand": null,
+     "top_5pct_of_length_holds": 0.30423578676115315,
+     "total_against_real": 0.9514682987061792
+    }
+   },
+   "formula_against_plain": {
+    "by": 0.026037335970034436,
+    "range_95pct": [
+     0.01909467367727194,
+     0.033052820951503886
+    ],
+    "authorities_better": 74,
+    "authorities": 90
+   },
+   "trees_against_formula": {
+    "by": 0.01686188659149601,
+    "range_95pct": [
+     0.013092285309374594,
+     0.020439751383889385
+    ],
+    "authorities_better": 73,
+    "authorities": 90
+   }
+  },
+  "readings": {
+   "length only": {
+    "by": -0.022244338561150157,
+    "range_95pct": [
+     -0.026818102197334763,
+     -0.017337815980451105
+    ],
+    "authorities_better": 20,
+    "authorities": 90
+   },
+   "with traffic": {
+    "by": -0.016296136156862095,
+    "range_95pct": [
+     -0.020753383965583537,
+     -0.01189597856255249
+    ],
+    "authorities_better": 27,
+    "authorities": 90
+   },
+   "with homes near by": {
+    "by": 0.052001714674511645,
+    "range_95pct": [
+     0.04604400706444631,
+     0.05806759884087519
+    ],
+    "authorities_better": 89,
+    "authorities": 90
+   },
+   "with road shape": {
+    "by": 0.02665141251210157,
+    "range_95pct": [
+     0.021662197241847404,
+     0.03168453881481341
+    ],
+    "authorities_better": 77,
+    "authorities": 90
+   },
+   "all but traffic": {
+    "by": 0.07020045121623308,
+    "range_95pct": [
+     0.06363295108639518,
+     0.07671274548240473
+    ],
+    "authorities_better": 89,
+    "authorities": 90
+   },
+   "all but homes near by": {
+    "by": 0.03131952984551256,
+    "range_95pct": [
+     0.02654908507732851,
+     0.03608291092674749
+    ],
+    "authorities_better": 78,
+    "authorities": 90
+   },
+   "all but road shape": {
+    "by": 0.056175669276007034,
+    "range_95pct": [
+     0.05006281993164406,
+     0.06232773565577006
+    ],
+    "authorities_better": 89,
+    "authorities": 90
+   }
+  },
+  "other_years": {
+   "2021 to 2022, then 2023 to 2024": {
+    "by": 0.08704901860204406,
+    "range_95pct": [
+     0.07881703448888547,
+     0.09635458195540073
+    ],
+    "authorities_better": 90,
+    "authorities": 90
+   },
+   "2022 to 2024, then 2025": {
+    "by": 0.05544930126880898,
+    "range_95pct": [
+     0.05054507894210583,
+     0.06072230310603695
+    ],
+    "authorities_better": 89,
+    "authorities": 90
+   }
+  },
+  "authority_against_formula": {
+   "low_tenth": 0.6311805283110893,
+   "middle": 0.972118981205514,
+   "high_tenth": 1.7392299998958158,
+   "lowest": [
+    "Rutland",
+    0.41615211982640676
+   ],
+   "highest": [
+    "Haringey",
+    2.372524399244537
+   ]
+  },
+  "authority_later_against_expected": {
+   "low_tenth": 0.5216494717376323,
+   "high_tenth": 1.495714566028711,
+   "lowest": [
+    "Bury",
+    0.4121192751534014
+   ],
+   "highest": [
+    "Barking and Dagenham",
+    1.9860156172060524
+   ]
+  }
+ },
+ "whole_roads": {
+  "alike": 0.5,
+  "roads_to_choose_on": 43640,
+  "roads": 55911,
+  "middle_km": 0.4549086074829102,
+  "as_used": {
+   "range_held": 0.7981219532266253,
+   "deviance_a_thousand": 599.4393918969964,
+   "range_held_where_one_or_more_expected": 0.7901449922522596,
+   "more than expected": {
+    "roads": 1808,
+    "past": 25883,
+    "expected_past": 10517.946820823356,
+    "later": 13919,
+    "expected_later": 7011.964547215571,
+    "later_against_expected": 1.9850357066518813
+   },
+   "too thin to judge": {
+    "roads": 52239,
+    "past": 30275,
+    "expected_past": 32164.39425707447,
+    "later": 20689,
+    "expected_later": 21442.929504716314,
+    "later_against_expected": 0.964840181722815
+   },
+   "fewer than expected": {
+    "roads": 1864,
+    "past": 6640,
+    "expected_past": 16795.23474477909,
+    "later": 5751,
+    "expected_later": 11196.82316318606,
+    "later_against_expected": 0.513627831411026
+   }
+  },
+  "as_if_independent": {
+   "range_held": 0.797856155048057,
+   "deviance_a_thousand": 604.2745286628622,
+   "range_held_where_one_or_more_expected": 0.7844134609153967,
+   "more than expected": {
+    "roads": 1583,
+    "past": 24707,
+    "expected_past": 10012.348565392016,
+    "later": 13340,
+    "expected_later": 6674.899043594677,
+    "later_against_expected": 1.9985320995680442
+   },
+   "too thin to judge": {
+    "roads": 52845,
+    "past": 32000,
+    "expected_past": 34136.96858419354,
+    "later": 21876,
+    "expected_later": 22757.97905612903,
+    "later_against_expected": 0.9612452821951473
+   },
+   "fewer than expected": {
+    "roads": 1483,
+    "past": 6091,
+    "expected_past": 15328.258673091354,
+    "later": 5143,
+    "expected_later": 10218.839115394236,
+    "later_against_expected": 0.503286130833814
+   }
+  },
+  "as_if_one": {
+   "range_held": 0.7968126777020295,
+   "deviance_a_thousand": 601.97933999752,
+   "range_held_where_one_or_more_expected": 0.789306813270635,
+   "more than expected": {
+    "roads": 1961,
+    "past": 26483,
+    "expected_past": 10746.218012653611,
+    "later": 14180,
+    "expected_later": 7164.145341769075,
+    "later_against_expected": 1.9793009945410276
+   },
+   "too thin to judge": {
+    "roads": 51715,
+    "past": 29456,
+    "expected_past": 31113.037733615383,
+    "later": 20067,
+    "expected_later": 20742.025155743588,
+    "later_against_expected": 0.9674561596239956
+   },
+   "fewer than expected": {
+    "roads": 2235,
+    "past": 6859,
+    "expected_past": 17618.320076407916,
+    "later": 6112,
+    "expected_later": 11745.546717605277,
+    "later_against_expected": 0.5203674334578898
+   }
+  }
+ },
+ "formula": {
+  "twice the length and junctions": {
+   "A road": 2.1035940485940507,
+   "B road": 1.8962742711248408,
+   "C road": 1.8622635634572557,
+   "unclassified road": 3.1320767974486925
+  },
+  "twice the traffic, where known": {
+   "A road": 1.4075966138410934,
+   "B road": 1.1768013184944666
+  },
+  "twice the postcodes near by": {
+   "A road": 1.566818233776694,
+   "B road": 1.465739354550086,
+   "C road": 1.5775410086028183,
+   "unclassified road": 1.8665425346665525
+  },
+  "twice the junctions": {
+   "A road": 1.0023223847694442,
+   "B road": 1.0856775104871457,
+   "C road": 1.0806835250302527,
+   "unclassified road": 1.2715345025002702
+  },
+  "twice the bends": {
+   "A road": 0.9932980013607606,
+   "B road": 0.967014056763414,
+   "C road": 0.953623930306966,
+   "unclassified road": 0.9712380486141072
+  }
+ },
+ "tool": {
+  "stretches": 1038111,
+  "km": 311912.46059153817,
+  "recorded": 475727,
+  "no_record": 0.841562222151581,
+  "no_record_stretches": 873635,
+  "verdicts": {
+   "fewer than expected": {
+    "stretches": 22095,
+    "share": 0.021283851148865583,
+    "recorded": 29116,
+    "km": 17850.587412414192
+   },
+   "more than expected": {
+    "stretches": 19674,
+    "share": 0.018951730595283163,
+    "recorded": 170738,
+    "km": 12886.140337160257
+   },
+   "no verdict": {
+    "stretches": 24855,
+    "share": 0.023942526377237115,
+    "recorded": 5362,
+    "km": 7432.712708482318
+   },
+   "too thin to judge": {
+    "stretches": 971487,
+    "share": 0.9358218918786141,
+    "recorded": 270511,
+    "km": 273743.0201334814
+   }
+  },
+  "traffic_known": {
+   "motorway": 0.9452395768512757,
+   "trunk A road": 0.9500526870389884,
+   "A road": 0.9493076024692731,
+   "B road": 0.15094716649348575,
+   "C road": 0.0,
+   "unclassified road": 0.0,
+   "local road": 0.0
+  },
+  "short": {
+   "stretches": 377734,
+   "share": 0.36386667707017845
+  },
+  "in_the_council": {
+   "fewer than expected": 17174,
+   "more than expected": 17882,
+   "too thin to judge": 978200
+  },
+  "more_in_england_too": 16372,
+  "staffordshire": {
+   "2021": 820,
+   "2022": 508,
+   "2023": 882,
+   "2024": 1498,
+   "2025": 1654
+  }
+ },
+ "page": {
+  "stretches": 189741,
+  "takes": [
+   {
+    "group": 0,
+    "town": true,
+    "stretches": 210,
+    "expected": 5.259310844446898,
+    "needed": 10,
+    "none": 0.06190476190476191
+   },
+   {
+    "group": 0,
+    "town": false,
+    "stretches": 2758,
+    "expected": 3.6692966676192444,
+    "needed": 8,
+    "none": 0.12073966642494562
+   },
+   {
+    "group": 1,
+    "town": true,
+    "stretches": 247,
+    "expected": 4.758821245137854,
+    "needed": 9,
+    "none": 0.06882591093117409
+   },
+   {
+    "group": 1,
+    "town": false,
+    "stretches": 3426,
+    "expected": 2.944679551065524,
+    "needed": 7,
+    "none": 0.1538237011091652
+   },
+   {
+    "group": 2,
+    "town": true,
+    "stretches": 5355,
+    "expected": 10.381236562731843,
+    "needed": 16,
+    "none": 0.032679738562091505
+   },
+   {
+    "group": 2,
+    "town": false,
+    "stretches": 15129,
+    "expected": 1.552707218511336,
+    "needed": 5,
+    "none": 0.22724568709101725
+   },
+   {
+    "group": 3,
+    "town": true,
+    "stretches": 2635,
+    "expected": 5.812437394402589,
+    "needed": 11,
+    "none": 0.08007590132827325
+   },
+   {
+    "group": 3,
+    "town": false,
+    "stretches": 11612,
+    "expected": 0.9417645335842487,
+    "needed": 4,
+    "none": 0.4220633827075439
+   },
+   {
+    "group": 4,
+    "town": true,
+    "stretches": 3953,
+    "expected": 3.3201169227365472,
+    "needed": 7,
+    "none": 0.17859853275992918
+   },
+   {
+    "group": 4,
+    "town": false,
+    "stretches": 40092,
+    "expected": 0.30727873860113125,
+    "needed": 3,
+    "none": 0.7390501845754764
+   },
+   {
+    "group": 5,
+    "town": true,
+    "stretches": 7632,
+    "expected": 1.5840739849944818,
+    "needed": 5,
+    "none": 0.3367400419287212
+   },
+   {
+    "group": 5,
+    "town": false,
+    "stretches": 30642,
+    "expected": 0.08892161745938634,
+    "needed": 2,
+    "none": 0.8684811696364467
+   }
+  ]
+ }
+}

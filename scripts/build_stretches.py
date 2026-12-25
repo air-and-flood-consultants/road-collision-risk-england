@@ -270,7 +270,7 @@ def main():
     d["e"], d["n"] = middle[lead_part].T
     d.to_parquet(raw / "work/stretches.parquet")
     many = np.array([len(x) for x in P])
-    np.savez(raw / "work/parts.npz", xy=np.round(np.vstack(P) * 10).astype(np.int32), many=many, stretch=S.astype(np.int32), second=second, moved=moved_in, ring=ring[PL], slip=slip[PL], kind=kind[PL].astype(np.int8), number=number[PL], numbers=L["road_classification_number_words"], metres=long_part)
+    np.savez_compressed(raw / "work/parts.npz", xy=np.round(np.vstack(P) * 10).astype(np.int32), many=many, stretch=S.astype(np.int32), second=second, moved=moved_in, ring=ring[PL], slip=slip[PL], kind=kind[PL].astype(np.int8), number=number[PL], numbers=L["road_classification_number_words"], metres=long_part)
     say(f"{N:,} stretches")
     d["km"] = d.metres / 1000
     print(d.assign(kind=np.array(KINDS)[d.kind]).groupby("kind").agg(stretches=("km", "size"), km=("km", "sum"), middle_m=("metres", "median"), under_100m=("metres", lambda x: (x < 100).mean()), named=("name", lambda x: (x != "").mean()), dual=("dual", "mean")).round(2))

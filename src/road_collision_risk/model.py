@@ -40,8 +40,23 @@ def fit_spread(recorded, expected) -> float:
     """The spread that makes the records most likely, searched on a fine grid."""
     y, mu = np.asarray(recorded, float), np.asarray(expected, float)
     grid = np.exp(np.linspace(np.log(0.05), np.log(100), 60))
-    base = lambda k: np.sum(gammaln(k + y) - gammaln(k) + k * np.log(k / (k + mu)) + y * np.log(mu / (k + mu)))  # noqa: E731
-    return float(grid[np.argmax([base(k) for k in grid])])
+    each, many = np.unique(y, return_counts=True)  # most roads share a few small counts, so the slow part is worked out once for each
+    fixed = np.sum(y * np.log(mu))
+    base = lambda k: np.sum(many * (gammaln(k + each) - gammaln(k))) + len(y) * k * np.log(k) + fixed - np.sum((k + y) * np.log(k + mu))  # noqa: E731
+    lo, hi = 0, len(grid) - 1  # the likelihood has one peak, so halving finds the same step as trying all of them
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if base(grid[mid]) < base(grid[mid + 1]):
+            lo = mid + 1
+        else:
+            hi = mid
+    return float(grid[lo])
+
+
+def together(expected, squares, shares, alike: float):
+    """The spread for several stretches of one road taken as one. ``squares`` is the sum of expected²/spread and ``shares`` the sum of
+    expected/spread over its stretches. ``alike`` is 0 if stretches of one road have nothing in common and 1 if they all share one luck."""
+    return np.asarray(expected, float) ** 2 / ((1 - alike) * np.asarray(squares, float) + alike * np.asarray(shares, float) * expected)
 
 
 def later_range(recorded, expected, spread, share: float):

@@ -27,7 +27,7 @@ FILES = {
 ROADS_VERSION = "https://api.os.uk/downloads/v1/products/OpenRoads"
 ONS = "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/{}/FeatureServer/0/query"
 OUTLINES = {
-    "england.geojson": ("Countries_December_2025_Boundaries_UK_BGC", "CTRY25NM='England'", 1),
+    "neighbours.geojson": ("Countries_December_2025_Boundaries_UK_BGC", "CTRY25NM IN ('Wales','Scotland')", 2),
     "authorities.geojson": ("Counties_and_Unitary_Authorities_December_2024_Boundaries_UK_BGC", "CTYUA24CD LIKE 'E%'", 153),
     "regions.geojson": ("Regions_December_2024_Boundaries_EN_BGC", "1=1", 9),
 }
