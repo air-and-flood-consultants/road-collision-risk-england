@@ -27,7 +27,7 @@ def _ask(question, *args) -> dict:
 
 @server.tool()
 def road_record(name: str, where: str, km: float = 2.0) -> dict:
-    """A named or numbered road in England near a place, as a whole and stretch by stretch: recorded, expected, blend with range, verdict. ``name`` is such as "Lower Road" or "A2". ``where`` is a full postcode or "latitude, longitude". ``km`` is how much of the road to take. Slip roads and roundabouts are left out unless there is nothing else: ``only_slip_roads_or_roundabouts`` says so. One part of a street can have a road number and the next another one, or none. Asked by name, only the part nearest to the place is added up: ``same_name_other_number`` lists the others with their record, and ``ask`` in it is the question that shows them."""
+    """A named or numbered road in England near a place, as a whole and stretch by stretch: recorded, expected, blend with range, verdict. ``name`` is such as "Lower Road" or "A2". ``where`` is a full postcode or "latitude, longitude". ``km`` is how much of the road to take. Slip roads and roundabouts are left out unless there is nothing else: ``only_slip_roads_or_roundabouts`` says so. One part of a street can have a road number and the next another one, or none. Asked by name, only the part nearest to the place is added up: ``same_name_other_number`` lists the others with their record, and ``ask`` in it is the question that shows them. ``ask`` is null where no point was found that opens that part and not another one of the same name: then say so, and do not make up a question."""
     return _ask(tool.road, name, where, km)
 
 

@@ -9,7 +9,7 @@ import sys
 
 from . import __version__
 from .model import MORE
-from .tool import CannotAnswer, council, road, stretch
+from .tool import NO_QUESTION, CannotAnswer, council, road, stretch
 
 
 def num(x: float) -> str:
@@ -73,7 +73,8 @@ def _road(r):
         print("\nNOT IN THESE FIGURES, the same name with another road number or none:")
     for x in others:
         more = f" {x['called_more_than_expected']} called {MORE}." if x["called_more_than_expected"] else ""
-        print(f"  {x['road']}{'' if x['number'] else ' (no number)'}, {x['stretches']} {'stretch' if x['stretches'] == 1 else 'stretches'}, {_length(x['metres'])} in all, the nearest {_length(x['metres_away'])} away: {x['recorded']:,} recorded, {num(x['expected'])} expected.{more} To see it: road \"{x['ask']['name']}\" \"{x['ask']['where']}\"")
+        see = f"To see it: road \"{x['ask']['name']}\" \"{x['ask']['where']}\"" if x["ask"] else f"No question is given for it: {NO_QUESTION}."
+        print(f"  {x['road']}{'' if x['number'] else ' (no number)'}, {x['stretches']} {'stretch' if x['stretches'] == 1 else 'stretches'}, {_length(x['metres'])} in all, the nearest {_length(x['metres_away'])} away: {x['recorded']:,} recorded, {num(x['expected'])} expected.{more} {see}")
     if w["stretches"] > 1:
         print("\nStretch by stretch, nearest first, with the long-run range in brackets:")
         for x in r["stretches"]:

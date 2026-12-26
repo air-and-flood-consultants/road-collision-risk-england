@@ -117,9 +117,43 @@ def test_asked_by_name_nothing_of_that_name_is_passed_over():
         assert r["read_this"][0].startswith("Not in these figures") == bool(other)
         seen += bool(other)
         for x in other:
+            if x["ask"] is None:  # the next two tests are about these
+                continue
             there = tool.road(**x["ask"])["stretches"][0]["stretch"]
             assert (s.names[s.number[there]] or None) == x["number"]
     assert seen # some of the 40 have a part with another number, or this test shows nothing
+
+
+def test_a_question_opens_the_part_it_is_given_for():
+    """Two lines of Basingstoke Road lie on top of each other. The question for the part without a number once opened the A33 part."""
+    w = tool.road("Basingstoke Road", "471467 168417")["whole"]
+    assert w["road"] == "A33 Basingstoke Road" and w["recorded"]["collisions"] == 9
+    part = next(x for x in w["same_name_other_number"] if x["number"] is None)
+    assert part["recorded"] == 3
+    for x in w["same_name_other_number"]:
+        there = tool.road(**x["ask"])
+        assert there["whole"]["road"] == x["road"]
+        s, (e, n) = tables.stretches(), map(float, x["ask"]["where"].split())
+        close = tables.near(e, n, 1)[0]
+        assert not [i for i in close if s.names[s.name[i]] == "Basingstoke Road" and (s.names[s.number[i]] or None) != x["number"]]
+
+
+def test_no_question_is_given_where_none_opens_the_part(capsys):
+    """This piece of Stowmarket Road without a number lies on the B1113 for all its length, so every point on it could open the B1113."""
+    name, where = "Stowmarket Road", "611680 250985"
+    r = tool.road(name, where)
+    (part,) = [x for x in r["whole"]["same_name_other_number"] if x["ask"] is None]
+    assert part["number"] is None and part["stretches"] == 1
+    assert r["read_this"][0].startswith("Not in these figures") and f"No question is given for it: {tool.NO_QUESTION}." in r["read_this"][0]
+    assert cli.main(["road", name, where]) == 0
+    assert f"No question is given for it: {tool.NO_QUESTION}." in capsys.readouterr().out.split("Read this:")[0]
+    assert cli.main(["road", name, where, "--json"]) == 0
+    assert None in [x["ask"] for x in json.loads(capsys.readouterr().out)["whole"]["same_name_other_number"]]
+    pytest.importorskip("mcp")
+    from road_collision_risk import mcp_server
+
+    assert mcp_server.road_record(name, where)["whole"]["same_name_other_number"] == r["whole"]["same_name_other_number"]
+    assert "``ask`` is null" in mcp_server.road_record.__doc__
 
 
 def test_asked_by_number_other_names_are_in_the_sum():

@@ -5,6 +5,7 @@ import re
 import shlex
 from pathlib import Path
 
+import pandas as pd
 import pytest
 
 from road_collision_risk import cli, tables, tool
@@ -179,6 +180,27 @@ def test_the_numbers_in_the_method():
 
 def test_the_numbers_on_the_page():
     same([f"<b>{pct(U['no_record'])}</b>", f"of {U['stretches']:,} stretches of road in England", f"<b>{U['verdicts'][MORE]['stretches']:,}</b>", f"<b>{V[MORE]['later_against_expected']:.1f} times</b>", f"<b>{pct(SCORE['formula_blend'][TOP], 1)}</b>", f"<b>{pct(SCORE['past_record'][TOP], 1)}</b>", f"it held {pct(T['range_held'])} of later counts", f"on only {pct(SHOWN['held'])} of stretches"], "docs/index.html")
+
+
+@pytest.mark.parametrize("name", ["scripts/page.js", "docs/index.html"])
+def test_a_name_that_is_not_found_is_not_judged(name):
+    """The page once said "too little to judge it by" of a road when it had only not understood the name."""
+    (said,) = re.findall(r"`(Nothing was found by the name [^`]+)`", text(name))
+    assert "This says nothing about the road." in said and "Check the spelling." in said and "without the village" in said and "try the other council too" in said
+    assert not re.search(r"judge|too thin|too little|expected|safe|has no |have no ", said)
+    assert "too little to judge it by" not in text(name)
+    assert "plain(label(i))===want" in text(name)  # the number and the name together, as the page prints them
+
+
+def test_what_the_page_leaves_out():
+    """The words for a name that is not found say that most stretches with no record are left out, and that the tool has them all."""
+    s = tables.stretches()
+    level = tables.councils().level.loc[s.authority].to_numpy()
+    thin = (verdict(blend(s.recorded, s.expected, s.spread)[3]) == THIN) & (verdict(blend(s.recorded, s.expected * level, s.spread_council)[3]) == THIN)
+    out = (s.recorded == 0) & (s.expected < 1) & thin
+    assert s.n - out.sum() == M["page"]["stretches"] and s.n == U["stretches"]
+    left_out = pd.Series(out[s.recorded == 0]).groupby(s.authority[s.recorded == 0]).mean()
+    assert len(left_out) == 153 and left_out.min() > 0.5  # most of them, in every council
 
 
 def test_plain_words():

@@ -25,6 +25,7 @@ NOT_SAFE = "It does not say that a road is safe or dangerous, or why the collisi
 MIDDLE = "The place is the middle of a postcode, to the nearest 100 m. Check that this is the road you mean."
 SHORT = "This stretch is under 100 m long, so one collision placed a few metres off changes its record. Look at the whole road or the junction."
 RANGE = "The range is for the long-run number, which nobody can observe. The next count also has the luck of its years in it, so it will fall outside this range more often than 1 time in 5. The test checked a wider range, for the next count, which is not shown here."
+NO_QUESTION = "no point was found on it that opens this part and not another one of the same name"
 RING = (7, 8, 9)
 """Roundabouts and slip roads, as places in GROUPS."""
 STAFFS = "Staffordshire's police force did not send in all its collisions up to 2023, as the Department for Transport says. The record here is too low, so no verdict is given."
@@ -179,6 +180,38 @@ def _find(road: str, e: float, n: float, words: str, reach: float = FIND) -> tup
     return i[ok], far[ok]
 
 
+def _question(part: np.ndarray) -> dict | None:
+    """The question that opens this part of a street and not another one of the same name, or None if no point on it does.
+
+    Two lines of one name can lie on top of each other, so the point must be more than 1 m from every stretch of the name with another number."""
+    s = tables.stretches()
+    first = int(part[0])
+    name, want = label(first), _plain(s.names[s.name[first]])
+    # the middles of its straight sides, the longest first, as an end can be shared with another part; then the points between, as one side can be 1 km long
+    sides = []
+    for j in part.tolist():
+        own = [(a, b) for line in tables.shape_of(j) for a, b in zip(line[:-1], line[1:])]
+        sides += sorted(own, key=lambda q: -np.hypot(*(q[1] - q[0]))) or [(tables.shape_of(j)[0][0],) * 2]
+    points = [(a * (8 - k) + b * k) // 8 for ks in ((4,), (2, 6), (1, 3, 5, 7)) for a, b in sides for k in ks]
+    p = np.array(points, dtype=float)
+    low, high = p.min(axis=0) - 2000, p.max(axis=0) + 2000  # no stretch is 2 km long
+    x, y = s.x[s.first_point[:-1]], s.y[s.first_point[:-1]]
+    rivals = np.flatnonzero((s.number != s.number[first]) & (x > low[0]) & (x < high[0]) & (y > low[1]) & (y < high[1]))
+    clear = np.ones(len(p), bool)
+    for j in rivals[[_plain(k) == want for k in s.names[s.name[rivals]]]] if len(rivals) else []:
+        for line in tables.shape_of(int(j)):
+            a, d = line[:-1].astype(float), np.diff(line, axis=0).astype(float)
+            if not len(d):
+                a, d = line.astype(float), np.zeros((1, 2))
+            t = np.clip(((p[:, None] - a) * d).sum(axis=2) / np.maximum((d * d).sum(axis=1), 1e-9), 0, 1)
+            clear &= np.hypot(*np.moveaxis(a + t[..., None] * d - p[:, None], 2, 0)).min(axis=1) > 1
+    for k in np.flatnonzero(clear):
+        e, n = (int(v) for v in points[k])
+        if tables.authority_at(e, n) and int(_find(name, e, n, "")[0][0]) in part:
+            return {"name": name, "where": f"{e} {n}"}
+    return None
+
+
 def _other_numbers(others: np.ndarray, away: dict) -> list[dict]:
     """Stretches with the name that was asked for but another road number, or none: one row for each number, the nearest first."""
     s, c = tables.stretches(), tables.councils()
@@ -187,10 +220,7 @@ def _other_numbers(others: np.ndarray, away: dict) -> list[dict]:
         g = others[s.number[others] == number]
         judged = g[~c["name"].loc[s.authority[g]].isin(STAFFORDSHIRE).to_numpy()]
         more = int((verdict(blend(s.recorded[judged], s.expected[judged], s.spread[judged])[3]) == MORE).sum()) if len(judged) else None
-        # the middle of its longest straight side: an end can be shared with the part that was asked for
-        sides = [(np.hypot(*(b - a)), (a + b) // 2) for line in tables.shape_of(int(g[0])) for a, b in zip(line[:-1], line[1:])]
-        x, y = max(sides, key=lambda q: q[0])[1] if sides else tables.shape_of(int(g[0]))[0][0]
-        out.append({"road": label(int(g[0])), "number": s.names[number] or None, "stretches": len(g), "metres": int(s.metres[g].sum()), "metres_away": round(away[int(g[0])]), "recorded": int(s.recorded[g].sum()), "expected": float(s.expected[g].sum()), "called_more_than_expected": more, "ask": {"name": label(int(g[0])), "where": f"{x} {y}"}})
+        out.append({"road": label(int(g[0])), "number": s.names[number] or None, "stretches": len(g), "metres": int(s.metres[g].sum()), "metres_away": round(away[int(g[0])]), "recorded": int(s.recorded[g].sum()), "expected": float(s.expected[g].sum()), "called_more_than_expected": more, "ask": _question(g)})
     return out
 
 
@@ -199,8 +229,9 @@ def _other_words(rows: list[dict], numbered: bool, reach: str) -> str:
     k, most = sum(x["stretches"] for x in rows), 6
     each = "; ".join(f"{x['road']}{'' if x['number'] else ' (no number)'}, {x['stretches']} {'stretch' if x['stretches'] == 1 else 'stretches'}, {x['metres']:,} m in all, the nearest {x['metres_away']:,} m from the place, {x['recorded']:,} recorded" + (f", {x['called_more_than_expected']} called \"{MORE}\"" if x["called_more_than_expected"] else "") for x in rows[:most])
     left = f"; and {len(rows) - most} more road {'number' if len(rows) == most + 1 else 'numbers'}, with {sum(x['recorded'] for x in rows[most:]):,} recorded" if len(rows) > most else ""
-    ask = rows[0]["ask"]
-    return f"Not in these figures: {k} more {'stretch' if k == 1 else 'stretches'} within {reach} of the place with this name but {'another road number, or none' if numbered else 'with a road number as well'}. {each}{left}. {'It' if k == 1 else 'They'} may be the same street, or another one of that name. To see {'it' if k == 1 else 'the nearest'}, ask for \"{ask['name']}\" at \"{ask['where']}\"."
+    ask, one = rows[0]["ask"], "it" if k == 1 else "the nearest"
+    see = f"To see {one}, ask for \"{ask['name']}\" at \"{ask['where']}\"." if ask else f"No question is given for {one}: {NO_QUESTION}."
+    return f"Not in these figures: {k} more {'stretch' if k == 1 else 'stretches'} within {reach} of the place with this name but {'another road number, or none' if numbered else 'with a road number as well'}. {each}{left}. {'It' if k == 1 else 'They'} may be the same street, or another one of that name. {see}"
 
 
 def stretch(where, road: str | None = None) -> dict:

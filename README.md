@@ -94,7 +94,7 @@ The road as a whole, without slip roads and roundabouts:
 
 Slip roads and roundabouts are not added to a road. The answer says how many there are and what they have on record. It also says if more of the same road lies near by but was not joined to it, because the gap is over 400 m. If there are only slip roads or roundabouts with that name or number near by, it gives those and says that this is not the road itself.
 
-**A street can change its road number half way.** Asked by name, the tool adds up the part nearest to the place. Parts with the same name but another road number, or none, are not in the sum. The answer lists them beside it, with what they have on record and the question that shows them. For example, the end of Fulham High Street in London without a number has no injury collision on record, and the A219 part of it has 22.
+**A street can change its road number half way.** Asked by name, the tool adds up the part nearest to the place. Parts with the same name but another road number, or none, are not in the sum. The answer lists them beside it, with what they have on record and the question that shows them, or a line that says no such question was found. For example, the end of Fulham High Street in London without a number has no injury collision on record, and the A219 part of it has 22.
 
 The examples below leave out the `roads/bin/` or `roads\Scripts\` in front.
 
