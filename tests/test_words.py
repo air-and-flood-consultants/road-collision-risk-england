@@ -147,6 +147,13 @@ def test_the_numbers_in_the_readme():
     same([f"All ten councils of Greater Manchester have {pct(manchester.min())} to {pct(manchester.max())} of what"], "README.md")
 
 
+def test_the_street_with_two_numbers_in_the_readme():
+    w = tool.road("Fulham High Street", "524410 175885")["whole"]
+    other = w["same_name_other_number"][0]
+    assert w["recorded"]["collisions"] == 0 and w["road"] == "Fulham High Street"
+    same([f"the end of Fulham High Street in London without a number has no injury collision on record, and the {other['number']} part of it has {other['recorded']}."], "README.md")
+
+
 def test_the_numbers_in_the_method():
     c, t, s, x = C["compared"], T["compared"], U["staffordshire"], U["traffic_known"]
     fatal = T["fatal_and_serious"]

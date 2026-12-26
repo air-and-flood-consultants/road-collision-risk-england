@@ -1,9 +1,9 @@
-"""How often does a numbered road stop short, and what does joining it through its own junctions change?
+"""How often does a numbered road stop short, what does joining it through its own junctions change, and does a question by name pass anything over?
 
-    python scripts/check_roads.py
+    python scripts/check_roads.py [numbers] [names]
 
-Asks for 400 numbered stretches and 300 places on numbered roundabouts, picked at random, once as the tool does it and once without the slip
-roads and roundabouts as links. Prints the difference. It writes nothing.
+The two parts can run at the same time. The first asks for 400 numbered stretches and 300 places on numbered roundabouts, picked at random, once as the tool does it and once without the slip
+roads and roundabouts as links. The second asks for twice 600 stretches by name. They print what they find and write nothing.
 """
 
 from __future__ import annotations
@@ -64,5 +64,42 @@ def main():
             print("  ", x)
 
 
+def by_name(many: int = 600):
+    """Asked by name: how often does a part with another road number stay out of the sum, and does the answer name every one of them?"""
+    s, rng = tables.stretches(), np.random.default_rng(5)
+    judged = ~np.isin(s.authority, tables.councils().query("record_incomplete").index)
+    more = (tool.verdict(tool.blend(s.recorded, s.expected, s.spread)[3]) == tool.MORE) & judged
+    plain = np.array([tool._plain(x) for x in s.names], dtype=object)
+    print(f"Names on the map that differ only in capitals, stops or short forms: {len(plain) - len(set(plain.tolist())):,} of {len(plain):,}")
+    named = (s.names[s.name] != "") & ~np.isin(s.group, tool.RING)
+    twice = set(s.name[named & (s.names[s.number] != "")].tolist()) & set(s.name[named & (s.names[s.number] == "")].tolist())
+    pools = {"named stretches": named, "named stretches whose name is also used under another number, or none": named & np.isin(s.name, list(twice))}
+    for words, pool in pools.items():
+        with_others = hidden = silent = wrong = lost = spelt = 0
+        slowest = 0.0
+        for a in rng.choice(np.flatnonzero(pool), many, replace=False):
+            line = np.vstack(tables.shape_of(int(a)))
+            e, n = line[len(line) // 2]
+            t = time.time()
+            r = tool.road(s.names[s.name[a]], f"{e} {n}")
+            slowest = max(slowest, time.time() - t)
+            w, near = r["whole"], tables.near(float(e), float(n), 2000)[0]
+            same = near[plain[s.name[near]] == plain[s.name[a]]]
+            other = w["same_name_other_number"]
+            told = w["stretches"] + w["not_joined"]["stretches"] + w["not_counted"]["slip_roads_and_roundabouts"] + sum(x["stretches"] for x in other)
+            silent += told != len(same)
+            spelt += len({int(s.name[x["stretch"]]) for x in r["stretches"]}) > 1
+            with_others += bool(other)
+            hidden += w["verdict"] != tool.MORE and any(x["called_more_than_expected"] for x in other)
+            for x in other:  # the question the answer gives must be answered, and with that part
+                try:
+                    there = tool.road(**x["ask"])["stretches"][0]["stretch"]
+                    wrong += (s.names[s.number[there]] or None) != x["number"]
+                except tool.CannotAnswer:
+                    lost += 1
+        print(f"{many} {words}: {with_others} answers name a part with another number, {hidden} of them with a stretch called more than expected while the answer itself is not. Stretches passed over in silence: {silent} answers. Questions given that show another part: {wrong}, that get no answer: {lost}. Answers that join two spellings of the name: {spelt}. Slowest answer {slowest:.1f} s.", flush=True)
+
+
 if __name__ == "__main__":
-    main()
+    for part in sys.argv[1:] or ["numbers", "names"]:
+        {"numbers": main, "names": by_name}[part]()

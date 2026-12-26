@@ -79,6 +79,53 @@ def test_pieces_that_are_not_joined_are_named():
     assert seen  # some of the 40 have a piece apart, or this test shows nothing
 
 
+@pytest.mark.parametrize("name,where,recorded,others", [("Fulham High Street", "524410 175885", 0, {"A219": 22}), ("Tamworth Road", "448120 332165", 0, {"B6540": 38}), ("Somerford Road", "417355 93090", 1, {"B3059": 22})])
+def test_the_part_of_a_street_with_another_number_is_named(name, where, recorded, others, capsys, tmp_path):
+    """A street can change its number half way. Fulham High Street once came out with 0 recorded, and not a word about the 22 on its A219 part."""
+    r = tool.road(name, where)
+    w = r["whole"]
+    assert w["recorded"]["collisions"] == recorded
+    assert {x["number"]: x["recorded"] for x in w["same_name_other_number"]} == others
+    assert all(x["called_more_than_expected"] >= 1 for x in w["same_name_other_number"])
+    first = r["read_this"][0]
+    assert first.startswith("Not in these figures") and all(f"{k} {name}" in first and f"{v} recorded" in first for k, v in others.items())
+    f = tmp_path / "road.csv"
+    assert cli.main(["road", name, where, "--csv", str(f)]) == 0
+    said = capsys.readouterr().out
+    assert "The road as a whole" not in said and said.index("NOT IN THESE FIGURES") < said.index("How good is it?")
+    assert all("are not in this list" in x[-1] for x in list(csv.reader(f.open(encoding="utf-8-sig")))[1:])
+    for x in w["same_name_other_number"]:  # the question it gives shows that part, and names this one in turn
+        there = tool.road(**x["ask"])["whole"]
+        assert there["road"] == f"{x['number']} {name}" and there["recorded"]["collisions"] > 0
+        assert None in [y["number"] for y in there["same_name_other_number"]]
+
+
+def test_asked_by_name_nothing_of_that_name_is_passed_over():
+    """Every stretch with the name within reach is in the sum, or is said to be a junction, apart, or under another number."""
+    s, seen = tables.stretches(), 0
+    named = (s.names[s.name] != "") & ~np.isin(s.group, tool.RING)
+    both = set(s.name[named & (s.names[s.number] != "")].tolist()) & set(s.name[named & (s.names[s.number] == "")].tolist())
+    for a in np.random.default_rng(4).choice(np.flatnonzero(named & np.isin(s.name, list(both))), 40, replace=False):
+        e, n = tables.shape_of(int(a))[0][0]
+        name = s.names[s.name[a]]
+        r = tool.road(name, f"{e} {n}")
+        w, near = r["whole"], tables.near(float(e), float(n), 2000)[0]
+        same = near[[tool._plain(x) == tool._plain(name) for x in s.names[s.name[near]]]]
+        other = w["same_name_other_number"]
+        assert w["stretches"] + w["not_joined"]["stretches"] + w["not_counted"]["slip_roads_and_roundabouts"] + sum(x["stretches"] for x in other) == len(same)
+        assert w["recorded"]["collisions"] + w["not_joined"]["recorded"] + w["not_counted"]["recorded"] + sum(x["recorded"] for x in other) == s.recorded[same].sum()
+        assert r["read_this"][0].startswith("Not in these figures") == bool(other)
+        seen += bool(other)
+        for x in other:
+            there = tool.road(**x["ask"])["stretches"][0]["stretch"]
+            assert (s.names[s.number[there]] or None) == x["number"]
+    assert seen # some of the 40 have a part with another number, or this test shows nothing
+
+
+def test_asked_by_number_other_names_are_in_the_sum():
+    assert tool.road("A219", "524410 175885")["whole"]["same_name_other_number"] == []
+
+
 def test_roundabouts_alone_only_where_there_is_nothing_else(capsys):
     s = tables.stretches()
     named = [int(i) for i in np.flatnonzero(np.isin(s.group, tool.RING) & (s.names[s.number] == "") & (s.names[s.name] != ""))]

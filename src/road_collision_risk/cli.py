@@ -65,8 +65,15 @@ def _road(r):
     w = r["whole"]
     where = f"within {r['km']:g} km of {r['place']}, the nearest {_length(w['metres_away'])} away" if w["metres_away"] <= r["km"] * 1000 else f"the nearest {_length(w['metres_away'])} from {r['place']}, further than the {r['km']:g} km asked for"
     print(f"{w['road']}, {w['council']}: {w['stretches']} {'stretch' if w['stretches'] == 1 else 'stretches'}, {_length(w['metres'])} together, {where}.\n")
-    print("Only slip roads or roundabouts were found, not the road itself. Taken together:" if w["only_slip_roads_or_roundabouts"] else "The road as a whole, without slip roads and roundabouts:")
+    others = w["same_name_other_number"]
+    part = "The part nearest to the place, without slip roads and roundabouts. More of the same name is listed below:" if others else "The road as a whole, without slip roads and roundabouts:"
+    print("Only slip roads or roundabouts were found, not the road itself. Taken together:" if w["only_slip_roads_or_roundabouts"] else part)
     _answer(w)
+    if others:
+        print("\nNOT IN THESE FIGURES, the same name with another road number or none:")
+    for x in others:
+        more = f" {x['called_more_than_expected']} called {MORE}." if x["called_more_than_expected"] else ""
+        print(f"  {x['road']}{'' if x['number'] else ' (no number)'}, {x['stretches']} {'stretch' if x['stretches'] == 1 else 'stretches'}, {_length(x['metres'])} in all, the nearest {_length(x['metres_away'])} away: {x['recorded']:,} recorded, {num(x['expected'])} expected.{more} To see it: road \"{x['ask']['name']}\" \"{x['ask']['where']}\"")
     if w["stretches"] > 1:
         print("\nStretch by stretch, nearest first, with the long-run range in brackets:")
         for x in r["stretches"]:
@@ -84,6 +91,8 @@ def _council(r):
 
 def _sheet(r, path):
     caution = "Police-recorded injury collisions 2021 to 2025 only, no damage-only crashes or near misses. More than expected may only mean a busy road. The range is for the long-run number, not for the next count. This does not say that a road is safe or dangerous. AFC open tool, data to 31 December 2025"
+    if "whole" in r and r["whole"]["same_name_other_number"]:
+        caution = "More stretches near by have this name but another road number, or none, and are not in this list. " + caution
     with open(path, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
         w.writerow(["road", "kind", "council", "metres", "middle_easting", "middle_northing", "recorded_5_years", "fatal_or_serious", "expected_5_years", "blend", "long_run_range_low", "long_run_range_high", "verdict_against_england", "expected_in_the_council", "verdict_in_the_council", "vehicles_a_day_if_known", "read_this"])
